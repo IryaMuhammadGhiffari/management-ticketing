@@ -5,6 +5,9 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+$_SERVER['APP_DEBUG'] = 'true';
+$_ENV['APP_DEBUG'] = 'true';
+
 $storage = '/tmp/storage';
 foreach ([
     $storage,
