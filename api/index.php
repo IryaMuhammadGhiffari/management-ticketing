@@ -46,4 +46,11 @@ require __DIR__.'/../vendor/autoload.php';
 $app = require_once __DIR__.'/../bootstrap/app.php';
 $app->useStoragePath($storage);
 
-$app->handleRequest(Request::capture());
+try {
+    $app->handleRequest(Request::capture());
+} catch (\Throwable $e) {
+    fwrite(STDERR, "[VERCEL_DEBUG] ".$e->getMessage()."\n".$e->getTraceAsString()."\n");
+    http_response_code(500);
+    header('Content-Type: text/plain; charset=utf-8');
+    echo "App error: ".$e->getMessage();
+}
