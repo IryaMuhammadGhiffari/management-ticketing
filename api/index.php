@@ -5,9 +5,6 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-$_SERVER['APP_DEBUG'] = 'true';
-$_ENV['APP_DEBUG'] = 'true';
-
 $storage = '/tmp/storage';
 foreach ([
     $storage,
@@ -49,11 +46,4 @@ require __DIR__.'/../vendor/autoload.php';
 $app = require_once __DIR__.'/../bootstrap/app.php';
 $app->useStoragePath($storage);
 
-try {
-    $app->handleRequest(Request::capture());
-} catch (\Throwable $e) {
-    fwrite(STDERR, "[VERCEL_DEBUG] ".$e->getMessage()."\n".$e->getTraceAsString()."\n");
-    http_response_code(500);
-    header('Content-Type: text/plain; charset=utf-8');
-    echo "App error: ".$e->getMessage();
-}
+$app->handleRequest(Request::capture());
