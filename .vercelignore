@@ -1,0 +1,14 @@
+/vendor
+/node_modules
+/.git
+/storage/*.key
+/storage/logs/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+.env
+.env.*
+!.env.example
+.phpunit.result.cache
+/tests
+/tmp_seed_*
