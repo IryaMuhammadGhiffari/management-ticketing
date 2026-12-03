@@ -1,0 +1,63 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: egzy-tms-app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+      - tms-storage:/var/www/html/storage
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-egzy_tms}
+      DB_USERNAME: ${DB_USERNAME:-egzy}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - tms
+
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - tms
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-egzy_tms}
+      POSTGRES_USER: ${DB_USERNAME:-egzy}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+    volumes:
+      - tms-db:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT_FORWARD:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-egzy} -d ${DB_DATABASE:-egzy_tms}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - tms
+
+volumes:
+  tms-db:
+  tms-storage:
+
+networks:
+  tms:
+    driver: bridge
