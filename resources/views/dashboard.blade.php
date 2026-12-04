@@ -268,7 +268,7 @@
                                     y1="{{ round($lineY, 1) }}"
                                     x2="{{ $padX + $plotWidth }}"
                                     y2="{{ round($lineY, 1) }}"
-                                    stroke="#202020"
+                                    stroke="var(--chart-grid)"
                                     stroke-width="1"
                                 />
                             @endfor
@@ -284,7 +284,7 @@
                             />
 
                             @foreach ($trendPoints as $index => $point)
-                                <circle cx="{{ $point[0] }}" cy="{{ $point[1] }}" r="4" fill="#0A0A0A" stroke="#2EF08A" stroke-width="2.5">
+                                <circle cx="{{ $point[0] }}" cy="{{ $point[1] }}" r="4" fill="var(--card)" stroke="#2EF08A" stroke-width="2.5">
                                     <title>{{ $trend[$index]['label'] }}: {{ $trend[$index]['count'] }} tiket</title>
                                 </circle>
                             @endforeach
