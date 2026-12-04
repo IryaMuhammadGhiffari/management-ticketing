@@ -268,3 +268,17 @@ html.dark .egzy-toast{background:#1f1f1f;border:1px solid var(--border)}
   .egzy-chip,.egzy-status-pill{border:1px solid #bbb;background:#fff !important;color:#111 !important}
   .egzy-level{color:#111 !important}
 }
+
+/* Radix Select */
+.egzy-select-trigger{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-soft);color:var(--text);font-size:14px;cursor:pointer}
+.egzy-select-trigger:hover{border-color:var(--border-strong)}
+.egzy-select-trigger:focus{outline:2px solid color-mix(in srgb,var(--green) 35%,transparent);outline-offset:1px;border-color:var(--green)}
+.egzy-select-trigger[data-placeholder]{color:var(--muted)}
+.egzy-select-icon{color:var(--muted);display:flex}
+.egzy-select-content{z-index:120;overflow:hidden;border:1px solid var(--border);border-radius:10px;background:var(--card);box-shadow:var(--shadow);min-width:var(--radix-select-trigger-width)}
+.egzy-select-viewport{padding:6px}
+.egzy-select-item{position:relative;display:flex;align-items:center;padding:8px 32px 8px 10px;border-radius:6px;font-size:14px;color:var(--text);cursor:pointer;user-select:none;outline:none}
+.egzy-select-item[data-highlighted]{background:var(--bg-soft)}
+.egzy-select-item[data-state="checked"]{font-weight:600}
+.egzy-select-indicator{position:absolute;right:10px;display:inline-flex;align-items:center;color:var(--green)}
+.egzy-select-scroll{display:flex;align-items:center;justify-content:center;height:28px;color:var(--muted);cursor:default}

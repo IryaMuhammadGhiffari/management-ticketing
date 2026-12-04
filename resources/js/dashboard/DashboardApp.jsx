@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as RadioGroup from '@radix-ui/react-radio-group';
-import { Sun, Moon, Plus, X, Download, Printer, User, Image as ImageIcon, Camera } from 'lucide-react';
+import * as Select from '@radix-ui/react-select';
+import { Sun, Moon, Plus, X, Download, Printer, User, Image as ImageIcon, Camera, ChevronDown, ChevronUp, Check } from 'lucide-react';
 
 const cx = (...a) => a.filter(Boolean).join(' ');
 
@@ -83,35 +84,56 @@ function Hero({ monthLabel, total, reduceMotion }) {
 }
 
 
-function Filters({ filters, monthOptions, serviceTypeOptions, locationOptions, statusOptions, isFiltered }) {
+function FilterSelect({ name, value, options, placeholder }) {
   return (
-    <form method="GET" action="/" className="egzy-filters no-print" aria-label="Filter tiket">
+    <Select.Root name={name} defaultValue={value}>
+      <Select.Trigger className="egzy-select-trigger" aria-label={name}>
+        <Select.Value placeholder={placeholder} />
+        <Select.Icon className="egzy-select-icon"><ChevronDown size={14} /></Select.Icon>
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Content className="egzy-select-content" position="popper" sideOffset={6}>
+          <Select.ScrollUpButton className="egzy-select-scroll"><ChevronUp size={14} /></Select.ScrollUpButton>
+          <Select.Viewport className="egzy-select-viewport">
+            {options.map(opt => (
+              <Select.Item key={opt.value} value={opt.value} className="egzy-select-item">
+                <Select.ItemText>{opt.label}</Select.ItemText>
+                <Select.ItemIndicator className="egzy-select-indicator"><Check size={14} /></Select.ItemIndicator>
+              </Select.Item>
+            ))}
+          </Select.Viewport>
+          <Select.ScrollDownButton className="egzy-select-scroll"><ChevronDown size={14} /></Select.ScrollDownButton>
+        </Select.Content>
+      </Select.Portal>
+    </Select.Root>
+  );
+}
+
+function Filters({ filters, monthOptions, serviceTypeOptions, locationOptions, statusOptions, isFiltered }) {
+  const monthOpts = Object.entries(monthOptions).map(([v,l]) => ({value:v,label:l}));
+  const jenisOpts = [{value:'__all__',label:'Semua jenis'}, ...Object.entries(serviceTypeOptions).map(([v,l]) => ({value:v,label:l}))];
+  const lokasiOpts = [{value:'__all__',label:'Semua lokasi'}, ...locationOptions.map(l => ({value:l,label:l}))];
+  const statusOpts = [{value:'__all__',label:'Semua status'}, ...Object.entries(statusOptions).map(([v,l]) => ({value:v,label:l}))];
+  return (
+    <form method="GET" action="/" className="egzy-filters no-print" aria-label="Filter tiket" onSubmit={(e)=>{
+      // convert __all__ to empty by disabling those inputs
+      e.currentTarget.querySelectorAll('input[name],select[name]').forEach(el=>{ if(el.value==='__all__') el.disabled=true; });
+    }}>
       <label className="egzy-field">
         <span className="egzy-label">Bulan</span>
-        <select name="bulan" defaultValue={filters.bulan}>
-          {Object.entries(monthOptions).map(([v,l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
+        <FilterSelect name="bulan" value={filters.bulan} options={monthOpts} placeholder="Pilih bulan" />
       </label>
       <label className="egzy-field">
         <span className="egzy-label">Jenis</span>
-        <select name="jenis" defaultValue={filters.jenis || ''}>
-          <option value="">Semua jenis</option>
-          {Object.entries(serviceTypeOptions).map(([v,l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
+        <FilterSelect name="jenis" value={filters.jenis || '__all__'} options={jenisOpts} placeholder="Semua jenis" />
       </label>
       <label className="egzy-field">
         <span className="egzy-label">Lokasi</span>
-        <select name="lokasi" defaultValue={filters.lokasi || ''}>
-          <option value="">Semua lokasi</option>
-          {locationOptions.map(l => <option key={l} value={l}>{l}</option>)}
-        </select>
+        <FilterSelect name="lokasi" value={filters.lokasi || '__all__'} options={lokasiOpts} placeholder="Semua lokasi" />
       </label>
       <label className="egzy-field">
         <span className="egzy-label">Status</span>
-        <select name="status" defaultValue={filters.status || ''}>
-          <option value="">Semua status</option>
-          {Object.entries(statusOptions).map(([v,l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
+        <FilterSelect name="status" value={filters.status || '__all__'} options={statusOpts} placeholder="Semua status" />
       </label>
       <div className="egzy-filter-actions">
         {isFiltered && <a className="egzy-btn egzy-btn--ghost egzy-btn--small" href="/">Reset</a>}
