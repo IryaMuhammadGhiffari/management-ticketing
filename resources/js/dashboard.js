@@ -36,10 +36,12 @@ if (dashboard) {
     const notes = document.getElementById('drawer-notes');
     const photo = document.getElementById('drawer-photo-image');
     const photoWrap = document.getElementById('drawer-photo-wrap');
+    const repairSection = document.getElementById('drawer-repair-section');
     const repairPhoto = document.getElementById('drawer-repair-photo');
-    const repairPhotoEmpty = document.getElementById('drawer-repair-photo-empty');
+    const repairPhotoRow = document.getElementById('drawer-repair-photo-row');
     const repairPic = document.getElementById('drawer-pic-perbaikan');
     const repairPicDisplay = document.getElementById('drawer-repair-pic-display');
+    const repairPicRow = document.getElementById('drawer-repair-pic-row');
     const repairFile = document.getElementById('drawer-repair-file');
     const updateUrlTemplate = dashboard.dataset.updateUrlTemplate || '';
 
@@ -85,18 +87,21 @@ if (dashboard) {
             }
         }
 
+        const hasRepairPic = !!(ticket.repair_pic && String(ticket.repair_pic).trim());
+        const hasRepairPhoto = !!ticket.repair_photo;
+        if (repairPicDisplay) repairPicDisplay.textContent = hasRepairPic ? ticket.repair_pic : '-';
+        if (repairPicRow) repairPicRow.hidden = !hasRepairPic;
         if (repairPhoto) {
-            if (ticket.repair_photo) {
+            if (hasRepairPhoto) {
                 repairPhoto.src = ticket.repair_photo;
                 repairPhoto.hidden = false;
-                if (repairPhotoEmpty) repairPhotoEmpty.hidden = true;
             } else {
                 repairPhoto.removeAttribute('src');
                 repairPhoto.hidden = true;
-                if (repairPhotoEmpty) repairPhotoEmpty.hidden = false;
             }
         }
-        if (repairPicDisplay) repairPicDisplay.textContent = ticket.repair_pic || 'Belum diisi';
+        if (repairPhotoRow) repairPhotoRow.hidden = !hasRepairPhoto;
+        if (repairSection) repairSection.hidden = !(hasRepairPic || hasRepairPhoto);
         if (repairPic) repairPic.value = ticket.repair_pic || '';
         if (repairFile) repairFile.value = '';
 

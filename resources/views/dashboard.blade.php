@@ -434,21 +434,20 @@
                 </div>
             </section>
 
-            <section class="egzy-section">
+            <section class="egzy-section" id="drawer-repair-section" hidden>
                 <p class="egzy-label">Bukti perbaikan</p>
                 <div class="egzy-repair-info">
-                    <div class="egzy-repair-info__row">
+                    <div class="egzy-repair-info__row" id="drawer-repair-pic-row" hidden>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                         <div>
                             <span>PIC perbaikan</span>
-                            <strong id="drawer-repair-pic-display">Belum diisi</strong>
+                            <strong id="drawer-repair-pic-display">-</strong>
                         </div>
                     </div>
-                    <div class="egzy-repair-info__row">
+                    <div class="egzy-repair-info__row" id="drawer-repair-photo-row" hidden>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
                         <div>
                             <span>Foto bukti</span>
-                            <div id="drawer-repair-photo-empty" class="egzy-help" style="margin-top:2px">Belum ada foto bukti.</div>
                             <div class="egzy-repair-thumb">
                                 <img id="drawer-repair-photo" alt="Foto bukti perbaikan" hidden>
                             </div>
@@ -500,8 +499,10 @@
                     <p class="egzy-help">JPG/PNG, maks. 2 MB. Kosongkan jika tidak ingin mengubah foto.</p>
                 </div>
 
-                <label class="egzy-label" for="drawer-notes">Catatan</label>
-                <textarea id="drawer-notes" name="catatan" maxlength="5000" placeholder="Tambahkan catatan penanganan..."></textarea>
+                <div class="egzy-section">
+                    <label class="egzy-label" for="drawer-notes">Catatan</label>
+                    <textarea id="drawer-notes" name="catatan" maxlength="5000" placeholder="Tambahkan catatan penanganan..."></textarea>
+                </div>
 
                 <button class="egzy-btn egzy-btn--primary egzy-drawer__save" type="submit">Simpan</button>
             </form>
