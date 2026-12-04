@@ -30,6 +30,7 @@ html.dark .egzy-skip-link{color:#07130c}
 .egzy-brand{display:flex;align-items:center;gap:10px;min-width:0}
 .egzy-logo{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:var(--green);color:#fff;font-size:20px;font-weight:800;letter-spacing:-.06em}
 html.dark .egzy-logo{color:#06130b;box-shadow:0 0 26px rgba(46,240,138,.2)}
+.egzy-logo-img{display:block;height:38px;width:auto;flex:0 0 auto;object-fit:contain}
 .egzy-brand__name{font-size:20px;font-weight:700;letter-spacing:.04em}
 .egzy-brand__dot{color:var(--green);font-size:9px;line-height:1}
 .egzy-brand__sub{color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.18em;white-space:nowrap}
