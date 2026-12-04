@@ -73,8 +73,11 @@ html:not(.dark) .egzy-hero__grid{opacity:.45}
 html:not(.dark) .egzy-eyebrow,html:not(.dark) .egzy-label{color:#64748B}
 .egzy-hero h1{margin:10px 0 0;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.08;letter-spacing:-.03em;font-weight:700}
 .egzy-hero h1 span{color:var(--green)}
-.egzy-hero__accent{position:relative;display:inline-block;color:var(--green);background:linear-gradient(120deg,var(--green) 0%,#86efac 35%,var(--green) 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:egzy-shimmer 6s ease-in-out infinite}
-html:not(.dark) .egzy-hero__accent{background:linear-gradient(120deg,#16a34a 0%,#22c55e 35%,#16a34a 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text}
+.egzy-hero h1{animation:egzy-title-float 7s ease-in-out infinite}
+.egzy-hero__accent{position:relative;display:inline-block;color:var(--green);background:linear-gradient(120deg,var(--green) 0%,#86efac 25%,#22c55e 50%,#86efac 75%,var(--green) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:egzy-shimmer 4.5s ease-in-out infinite, egzy-accent-bob 3.6s ease-in-out infinite;text-shadow:0 0 0 rgba(34,197,94,0)}
+html:not(.dark) .egzy-hero__accent{background:linear-gradient(120deg,#16a34a 0%,#4ade80 25%,#22c55e 50%,#4ade80 75%,#16a34a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+@keyframes egzy-title-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes egzy-accent-bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-1px) rotate(-.2deg)}}
 .egzy-lede{margin:14px 0 0;max-width:640px;color:var(--muted);font-size:15px;line-height:1.7}
 .egzy-hero__meta{padding:16px 20px;border:1px solid var(--border);border-radius:var(--radius);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);box-shadow:var(--shadow)}
 .egzy-hero__meta strong{display:block;margin:4px 0;font-size:1.1rem}
@@ -100,7 +103,7 @@ html.dark .egzy-card:hover,html.dark .egzy-stat:hover{box-shadow:0 10px 28px rgb
 html:not(.dark) .egzy-hero__blob--a{opacity:.32}
 html:not(.dark) .egzy-hero__blob--b{opacity:.24}
 @media (prefers-reduced-motion: reduce){
-  .egzy-hero__blob,.egzy-hero__accent,.egzy-reveal,.egzy-reveal-up{animation:none !important;transition:none !important;transform:none !important;opacity:1 !important}
+  .egzy-hero__blob,.egzy-hero__accent,.egzy-hero h1,.egzy-reveal,.egzy-reveal-up{animation:none !important;transition:none !important;transform:none !important;opacity:1 !important}
   .egzy-hero__copy,.egzy-hero__meta,.egzy-hero__grid{transform:none !important;transition:none !important}
   .egzy-card,.egzy-stat,.egzy-table-card,.egzy-chart-card,.egzy-filters,.egzy-btn,.egzy-select-trigger,.egzy-field select,.egzy-field input[type="text"],.egzy-input,.egzy-section textarea{transition:none !important}
   .egzy-card:hover,.egzy-stat:hover,.egzy-btn:hover{transform:none !important}
