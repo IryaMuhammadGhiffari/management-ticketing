@@ -85,9 +85,25 @@ html:not(.dark) .egzy-hero__accent{background:linear-gradient(120deg,#16a34a 0%,
 @keyframes egzy-float-a{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-18px,14px,0) scale(1.04)}}
 @keyframes egzy-float-b{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(16px,-12px,0) scale(1.05)}}
 @keyframes egzy-shimmer{0%,100%{background-position:0% 50%;filter:drop-shadow(0 0 0 rgba(34,197,94,0))}50%{background-position:100% 50%;filter:drop-shadow(0 0 10px rgba(34,197,94,.18))}}
+/* Global motion */
+.egzy-card,.egzy-stat,.egzy-table-card,.egzy-chart-card,.egzy-filters{transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .25s ease, color .25s ease}
+.egzy-card:hover,.egzy-stat:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,23,42,.08);border-color:var(--border-strong)}
+html.dark .egzy-card:hover,html.dark .egzy-stat:hover{box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.egzy-btn{transition:transform .18s ease, border-color .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease}
+.egzy-btn:hover{transform:translateY(-1px)}
+.egzy-btn:active{transform:translateY(0)}
+.egzy-select-trigger,.egzy-field select,.egzy-field input[type="text"],.egzy-input,.egzy-section textarea{transition:border-color .2s ease, box-shadow .2s ease, background-color .25s ease, color .25s ease}
+.egzy-reveal-up{opacity:0;transform:translateY(16px);animation:egzy-reveal-up .55s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes egzy-reveal-up{to{opacity:1;transform:translateY(0)}}
+.egzy-stagger-1{animation-delay:.04s}.egzy-stagger-2{animation-delay:.1s}.egzy-stagger-3{animation-delay:.16s}.egzy-stagger-4{animation-delay:.22s}.egzy-stagger-5{animation-delay:.28s}
+.egzy-hero__blob--a{opacity:.5}
+html:not(.dark) .egzy-hero__blob--a{opacity:.32}
+html:not(.dark) .egzy-hero__blob--b{opacity:.24}
 @media (prefers-reduced-motion: reduce){
-  .egzy-hero__blob,.egzy-hero__accent,.egzy-reveal{animation:none !important;transition:none !important;transform:none !important;opacity:1 !important}
+  .egzy-hero__blob,.egzy-hero__accent,.egzy-reveal,.egzy-reveal-up{animation:none !important;transition:none !important;transform:none !important;opacity:1 !important}
   .egzy-hero__copy,.egzy-hero__meta,.egzy-hero__grid{transform:none !important;transition:none !important}
+  .egzy-card,.egzy-stat,.egzy-table-card,.egzy-chart-card,.egzy-filters,.egzy-btn,.egzy-select-trigger,.egzy-field select,.egzy-field input[type="text"],.egzy-input,.egzy-section textarea{transition:none !important}
+  .egzy-card:hover,.egzy-stat:hover,.egzy-btn:hover{transform:none !important}
 }
 
 /* Filters */

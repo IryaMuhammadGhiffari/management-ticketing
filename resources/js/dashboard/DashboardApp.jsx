@@ -115,7 +115,7 @@ function Filters({ filters, monthOptions, serviceTypeOptions, locationOptions, s
   const lokasiOpts = [{value:'__all__',label:'Semua lokasi'}, ...locationOptions.map(l => ({value:l,label:l}))];
   const statusOpts = [{value:'__all__',label:'Semua status'}, ...Object.entries(statusOptions).map(([v,l]) => ({value:v,label:l}))];
   return (
-    <form method="GET" action="/" className="egzy-filters no-print" aria-label="Filter tiket" onSubmit={(e)=>{
+    <form method="GET" action="/" className="egzy-filters no-print egzy-reveal-up egzy-stagger-1" aria-label="Filter tiket" onSubmit={(e)=>{
       const form = e.currentTarget;
       form.querySelectorAll('[name]').forEach(el=>{ if(el.value==='__all__') { el.disabled=true; setTimeout(()=>{ el.disabled=false; }, 0); } });
     }}>
@@ -143,20 +143,47 @@ function Filters({ filters, monthOptions, serviceTypeOptions, locationOptions, s
   );
 }
 
+
+function useCountUp(target, duration=500) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [val, setVal] = useState(reduce ? target : 0);
+  useEffect(() => {
+    if (reduce) { setVal(target); return; }
+    let raf = 0; const start = performance.now(); const from = 0;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setVal(from + (target - from) * eased);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, duration, reduce]);
+  return val;
+}
+
+function StatValue({ value, small }) {
+  const isNum = typeof value === 'number';
+  const animated = useCountUp(isNum ? value : 0, 550);
+  if (!isNum) return <p className="egzy-stat__value">{value}{small ? <small>{small}</small> : null}</p>;
+  const isDecimal = !Number.isInteger(value);
+  const display = isDecimal ? animated.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1}) : Math.round(animated).toLocaleString('id-ID');
+  return <p className="egzy-stat__value">{display}{small ? <small>{small}</small> : null}</p>;
+}
 function Stats({ summary }) {
   const avg = summary.average_completion_hours;
   const items = [
-    { label:'Total tiket', value:Number(summary.total||0).toLocaleString('id-ID'), note:'Semua tiket pada periode ini', glow:'rgba(255,255,255,.05)' },
-    { label:'Belum selesai', value:Number(summary.open||0).toLocaleString('id-ID'), note:'Baru, dikerjakan, dan menunggu', glow:'rgba(251,191,36,.11)' },
-    { label:'Selesai', value:Number(summary.completed||0).toLocaleString('id-ID'), note:'Tiket yang sudah ditutup', glow:'rgba(46,240,138,.12)' },
-    { label:'Rata-rata waktu selesai', value: avg==null ? '—' : Number(avg).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1}), small: avg==null?null:'jam', note:'Dari laporan sampai selesai', glow:'rgba(56,189,248,.11)' },
+    { label:'Total tiket', value:Number(summary.total||0), note:'Semua tiket pada periode ini', glow:'rgba(255,255,255,.05)' },
+    { label:'Belum selesai', value:Number(summary.open||0), note:'Baru, dikerjakan, dan menunggu', glow:'rgba(251,191,36,.11)' },
+    { label:'Selesai', value:Number(summary.completed||0), note:'Tiket yang sudah ditutup', glow:'rgba(46,240,138,.12)' },
+    { label:'Rata-rata waktu selesai', value: avg==null ? '—' : Number(avg), small: avg==null?null:'jam', note:'Dari laporan sampai selesai', glow:'rgba(56,189,248,.11)' },
   ];
   return (
-    <section className="egzy-stats" aria-label="Ringkasan tiket">
+    <section className="egzy-stats egzy-reveal-up egzy-stagger-2" aria-label="Ringkasan tiket">
       {items.map(it => (
         <article key={it.label} className="egzy-stat egzy-card" style={{ '--stat-glow': it.glow }}>
           <p className="egzy-label">{it.label}</p>
-          <p className="egzy-stat__value">{it.value}{it.small ? <small>{it.small}</small> : null}</p>
+          <StatValue value={it.value} small={it.small} />
           <p className="egzy-stat__note">{it.note}</p>
         </article>
       ))}
@@ -166,7 +193,7 @@ function Stats({ summary }) {
 function Charts({ serviceTypes, topIssues, trend }) {
   const maxType = Math.max(1, ...serviceTypes.map(t => t.count||0));
   return (
-    <section className="egzy-charts" aria-label="Analisis tiket">
+    <section className="egzy-charts egzy-reveal-up egzy-stagger-3" aria-label="Analisis tiket">
       <article className="egzy-card egzy-chart-card">
         <div className="egzy-chart-head">
           <div><p className="egzy-label">Kerusakan</p><h2>Per jenis layanan</h2></div>
@@ -252,7 +279,7 @@ function TrendChart({ trend }) {
 function TicketTable({ tickets, onOpen, exportQuery }) {
   const qs = new URLSearchParams(exportQuery || {}).toString();
   return (
-    <section className="egzy-card egzy-table-card" id="daftar-tiket" aria-labelledby="judul-daftar-tiket">
+    <section className="egzy-card egzy-table-card egzy-reveal-up egzy-stagger-4" id="daftar-tiket" aria-labelledby="judul-daftar-tiket">
       <div className="egzy-table-head">
         <div><p className="egzy-label">Daftar tiket</p><h2 id="judul-daftar-tiket">Tiket terbaru</h2></div>
         <div className="egzy-table-actions no-print">
