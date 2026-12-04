@@ -116,8 +116,8 @@ function Filters({ filters, monthOptions, serviceTypeOptions, locationOptions, s
   const statusOpts = [{value:'__all__',label:'Semua status'}, ...Object.entries(statusOptions).map(([v,l]) => ({value:v,label:l}))];
   return (
     <form method="GET" action="/" className="egzy-filters no-print" aria-label="Filter tiket" onSubmit={(e)=>{
-      // convert __all__ to empty by disabling those inputs
-      e.currentTarget.querySelectorAll('input[name],select[name]').forEach(el=>{ if(el.value==='__all__') el.disabled=true; });
+      const form = e.currentTarget;
+      form.querySelectorAll('[name]').forEach(el=>{ if(el.value==='__all__') { el.disabled=true; setTimeout(()=>{ el.disabled=false; }, 0); } });
     }}>
       <label className="egzy-field">
         <span className="egzy-label">Bulan</span>
