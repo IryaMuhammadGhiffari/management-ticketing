@@ -397,20 +397,13 @@
                 <span class="egzy-level" id="drawer-level">—</span>
             </div>
 
-            <div class="egzy-photo">
+            <div class="egzy-photo" id="drawer-photo-wrap" hidden>
                 <img
                     id="drawer-photo-image"
                     alt="Foto laporan tiket"
                     hidden
-                    onerror="this.hidden = true; document.getElementById('drawer-photo-empty').hidden = false;"
+                    onerror="this.hidden = true; document.getElementById('drawer-photo-wrap').hidden = true;"
                 >
-                <div class="egzy-photo__empty" id="drawer-photo-empty">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                        <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l.8-1.6A1 1 0 0 1 9.4 4h5.2a1 1 0 0 1 .9.4l.8 1.6h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" />
-                        <circle cx="12" cy="12.5" r="3.25" />
-                    </svg>
-                    <span>Foto belum dilampirkan</span>
-                </div>
             </div>
 
             <div class="egzy-detail-grid">

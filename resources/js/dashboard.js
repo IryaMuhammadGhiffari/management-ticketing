@@ -35,7 +35,7 @@ if (dashboard) {
     const form = document.getElementById('drawer-form');
     const notes = document.getElementById('drawer-notes');
     const photo = document.getElementById('drawer-photo-image');
-    const photoEmpty = document.getElementById('drawer-photo-empty');
+    const photoWrap = document.getElementById('drawer-photo-wrap');
     const repairPhoto = document.getElementById('drawer-repair-photo');
     const repairPhotoEmpty = document.getElementById('drawer-repair-photo-empty');
     const repairPic = document.getElementById('drawer-pic-perbaikan');
@@ -73,15 +73,15 @@ if (dashboard) {
         setColor('drawer-type', '--chip-color', ticket.service_color);
         setColor('drawer-level', '--level-color', ticket.priority_color);
 
-        if (photo) {
+        if (photo && photoWrap) {
             if (ticket.photo) {
                 photo.src = ticket.photo;
                 photo.hidden = false;
-                if (photoEmpty) photoEmpty.hidden = true;
+                photoWrap.hidden = false;
             } else {
                 photo.removeAttribute('src');
                 photo.hidden = true;
-                if (photoEmpty) photoEmpty.hidden = false;
+                photoWrap.hidden = true;
             }
         }
 
