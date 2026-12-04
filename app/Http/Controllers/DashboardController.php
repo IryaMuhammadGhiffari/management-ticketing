@@ -98,6 +98,8 @@ class DashboardController extends Controller
         $validated = $request->validate([
             'dashboard_status' => ['required', Rule::enum(DashboardStatus::class)],
             'catatan' => ['nullable', 'string', 'max:5000'],
+            'pic_perbaikan' => ['nullable', 'string', 'max:255'],
+            'foto_bukti_perbaikan' => ['nullable', 'image', 'max:2048'],
         ]);
 
         $newStatus = DashboardStatus::from($validated['dashboard_status']);
@@ -118,6 +120,14 @@ class DashboardController extends Controller
         }
 
         $ticket->catatan = $validated['catatan'] ?? null;
+        $ticket->pic_perbaikan = $validated['pic_perbaikan'] ?? null;
+
+        if ($request->hasFile('foto_bukti_perbaikan')) {
+            $file = $request->file('foto_bukti_perbaikan');
+            $mime = $file->getMimeType() ?: 'image/jpeg';
+            $ticket->foto_bukti_perbaikan = 'data:'.$mime.';base64,'.base64_encode((string) $file->get());
+        }
+
         $ticket->save();
 
         return redirect()
@@ -244,6 +254,8 @@ class DashboardController extends Controller
             'reporter' => $ticket->pelapor_nama,
             'contact' => $ticket->pelapor_kontak,
             'photo' => $ticket->foto_url,
+            'repair_photo' => $ticket->foto_bukti_perbaikan,
+            'repair_pic' => $ticket->pic_perbaikan,
             'notes' => $ticket->catatan,
             'completed_at' => $completedAt?->toIso8601String(),
             'category' => $ticket->category?->name,

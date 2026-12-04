@@ -36,6 +36,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0A0A0A">
     <title>Support Center — EGZY</title>
+    <script>
+        (function () {
+            var t = localStorage.getItem('egzy-theme');
+            var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('dark', dark);
+            document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', dark ? '#0A0A0A' : '#f6f7f8');
+        })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700|jetbrains-mono:400,500" rel="stylesheet" />
@@ -61,14 +71,25 @@
                 <span class="egzy-brand__sub">SUPPORT CENTER</span>
             </div>
 
-            <a
-                class="egzy-btn egzy-btn--primary"
-                href="https://egzy-care-hub.base44.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                <span aria-hidden="true">+</span> Buat Tiket
-            </a>
+            <div class="egzy-header__actions">
+                <button
+                    class="egzy-btn egzy-btn--ghost egzy-btn--icon"
+                    type="button"
+                    data-theme-toggle
+                    aria-label="Aktifkan mode terang"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+                <a
+                    class="egzy-btn egzy-btn--primary"
+                    href="https://egzy-care-hub.base44.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    Buat Tiket
+                </a>
+            </div>
         </div>
     </header>
 
@@ -364,7 +385,9 @@
                 <p class="egzy-label">Tiket <span id="drawer-number">—</span></p>
                 <h2 id="drawer-issue">Detail kendala</h2>
             </div>
-            <button class="egzy-drawer__close" type="button" data-drawer-close aria-label="Tutup detail">×</button>
+            <button class="egzy-drawer__close" type="button" data-drawer-close aria-label="Tutup detail">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
         </div>
 
         <div class="egzy-drawer__scroll">
@@ -418,7 +441,30 @@
                 </div>
             </section>
 
-            <form method="POST" id="drawer-form">
+            <section class="egzy-section">
+                <p class="egzy-label">Bukti perbaikan</p>
+                <div class="egzy-repair-info">
+                    <div class="egzy-repair-info__row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <div>
+                            <span>PIC perbaikan</span>
+                            <strong id="drawer-repair-pic-display">Belum diisi</strong>
+                        </div>
+                    </div>
+                    <div class="egzy-repair-info__row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                        <div>
+                            <span>Foto bukti</span>
+                            <div id="drawer-repair-photo-empty" class="egzy-help" style="margin-top:2px">Belum ada foto bukti.</div>
+                            <div class="egzy-repair-thumb">
+                                <img id="drawer-repair-photo" alt="Foto bukti perbaikan" hidden>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <form method="POST" id="drawer-form" enctype="multipart/form-data">
                 @csrf
                 @foreach (['bulan', 'jenis', 'lokasi', 'status'] as $filterKey)
                     @if ($filters[$filterKey] !== null && $filters[$filterKey] !== '')
@@ -440,6 +486,26 @@
                         @endforeach
                     </div>
                 </fieldset>
+
+                <div class="egzy-section">
+                    <label class="egzy-label" for="drawer-pic-perbaikan">PIC perbaikan</label>
+                    <input
+                        id="drawer-pic-perbaikan"
+                        class="egzy-input"
+                        type="text"
+                        name="pic_perbaikan"
+                        maxlength="255"
+                        placeholder="Nama petugas yang memperbaiki"
+                    >
+                </div>
+
+                <div class="egzy-section">
+                    <label class="egzy-label" for="drawer-repair-file">Foto bukti perbaikan</label>
+                    <label class="egzy-file">
+                        <input id="drawer-repair-file" type="file" name="foto_bukti_perbaikan" accept="image/*">
+                    </label>
+                    <p class="egzy-help">JPG/PNG, maks. 2 MB. Kosongkan jika tidak ingin mengubah foto.</p>
+                </div>
 
                 <label class="egzy-label" for="drawer-notes">Catatan</label>
                 <textarea id="drawer-notes" name="catatan" maxlength="5000" placeholder="Tambahkan catatan penanganan..."></textarea>

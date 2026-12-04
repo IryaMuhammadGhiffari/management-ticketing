@@ -1,5 +1,30 @@
 const dashboard = document.querySelector('[data-dashboard]');
 
+const applyTheme = (theme) => {
+    const dark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0A0A0A' : '#f6f7f8');
+    const btn = document.querySelector('[data-theme-toggle]');
+    if (btn) {
+        btn.setAttribute('aria-label', dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+        btn.innerHTML = dark
+            ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+            : '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    }
+};
+
+const storedTheme = localStorage.getItem('egzy-theme');
+const preferredDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+applyTheme(storedTheme || (preferredDark ? 'dark' : 'light'));
+
+document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    localStorage.setItem('egzy-theme', next);
+    applyTheme(next);
+});
+
 if (dashboard) {
     const dataElement = document.getElementById('ticket-data');
     const tickets = dataElement ? JSON.parse(dataElement.textContent || '[]') : [];
@@ -11,30 +36,26 @@ if (dashboard) {
     const notes = document.getElementById('drawer-notes');
     const photo = document.getElementById('drawer-photo-image');
     const photoEmpty = document.getElementById('drawer-photo-empty');
+    const repairPhoto = document.getElementById('drawer-repair-photo');
+    const repairPhotoEmpty = document.getElementById('drawer-repair-photo-empty');
+    const repairPic = document.getElementById('drawer-pic-perbaikan');
+    const repairPicDisplay = document.getElementById('drawer-repair-pic-display');
+    const repairFile = document.getElementById('drawer-repair-file');
     const updateUrlTemplate = dashboard.dataset.updateUrlTemplate || '';
 
     const text = (id, value) => {
         const element = document.getElementById(id);
-
-        if (element) {
-            element.textContent = value || '—';
-        }
+        if (element) element.textContent = value || '—';
     };
 
     const setColor = (id, variable, value) => {
         const element = document.getElementById(id);
-
-        if (element && value) {
-            element.style.setProperty(variable, value);
-        }
+        if (element && value) element.style.setProperty(variable, value);
     };
 
     const openDrawer = (id) => {
         const ticket = ticketsById.get(String(id));
-
-        if (!ticket || !drawer) {
-            return;
-        }
+        if (!ticket || !drawer) return;
 
         text('drawer-number', ticket.number);
         text('drawer-issue', ticket.issue);
@@ -56,41 +77,42 @@ if (dashboard) {
             if (ticket.photo) {
                 photo.src = ticket.photo;
                 photo.hidden = false;
-                if (photoEmpty) {
-                    photoEmpty.hidden = true;
-                }
+                if (photoEmpty) photoEmpty.hidden = true;
             } else {
                 photo.removeAttribute('src');
                 photo.hidden = true;
-                if (photoEmpty) {
-                    photoEmpty.hidden = false;
-                }
+                if (photoEmpty) photoEmpty.hidden = false;
             }
         }
 
+        if (repairPhoto) {
+            if (ticket.repair_photo) {
+                repairPhoto.src = ticket.repair_photo;
+                repairPhoto.hidden = false;
+                if (repairPhotoEmpty) repairPhotoEmpty.hidden = true;
+            } else {
+                repairPhoto.removeAttribute('src');
+                repairPhoto.hidden = true;
+                if (repairPhotoEmpty) repairPhotoEmpty.hidden = false;
+            }
+        }
+        if (repairPicDisplay) repairPicDisplay.textContent = ticket.repair_pic || 'Belum diisi';
+        if (repairPic) repairPic.value = ticket.repair_pic || '';
+        if (repairFile) repairFile.value = '';
+
         const contact = document.getElementById('drawer-contact');
         if (contact) {
-            if (ticket.contact) {
-                contact.href = `tel:${ticket.contact}`;
-            } else {
-                contact.removeAttribute('href');
-            }
+            if (ticket.contact) contact.href = `tel:${ticket.contact}`;
+            else contact.removeAttribute('href');
         }
 
         if (form) {
             form.action = updateUrlTemplate.replace('__ID__', encodeURIComponent(ticket.id));
-
-            const selectedStatus = form.querySelector(
-                `input[name="dashboard_status"][value="${ticket.status}"]`
-            );
-            if (selectedStatus) {
-                selectedStatus.checked = true;
-            }
+            const selectedStatus = form.querySelector(`input[name="dashboard_status"][value="${ticket.status}"]`);
+            if (selectedStatus) selectedStatus.checked = true;
         }
 
-        if (notes) {
-            notes.value = ticket.notes || '';
-        }
+        if (notes) notes.value = ticket.notes || '';
 
         drawer.classList.add('is-open');
         drawer.setAttribute('aria-hidden', 'false');
@@ -101,10 +123,7 @@ if (dashboard) {
     };
 
     const closeDrawer = () => {
-        if (!drawer) {
-            return;
-        }
-
+        if (!drawer) return;
         drawer.classList.remove('is-open');
         drawer.setAttribute('aria-hidden', 'true');
         backdrop?.classList.remove('is-visible');
@@ -113,28 +132,14 @@ if (dashboard) {
 
     document.addEventListener('click', (event) => {
         const row = event.target.closest('[data-ticket-id]');
-        if (row) {
-            openDrawer(row.dataset.ticketId);
-            return;
-        }
-
-        if (event.target.closest('[data-drawer-close]') || event.target === backdrop) {
-            closeDrawer();
-        }
-
-        if (event.target.closest('[data-print]')) {
-            window.print();
-        }
+        if (row) { openDrawer(row.dataset.ticketId); return; }
+        if (event.target.closest('[data-drawer-close]') || event.target === backdrop) closeDrawer();
+        if (event.target.closest('[data-print]')) window.print();
     });
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            closeDrawer();
-            return;
-        }
-
+        if (event.key === 'Escape') { closeDrawer(); return; }
         const row = event.target.closest('[data-ticket-id]');
-
         if (row && (event.key === 'Enter' || event.key === ' ')) {
             event.preventDefault();
             openDrawer(row.dataset.ticketId);
@@ -142,9 +147,7 @@ if (dashboard) {
     });
 
     const initialTicket = dashboard.dataset.openTicket;
-    if (initialTicket) {
-        openDrawer(initialTicket);
-    }
+    if (initialTicket) openDrawer(initialTicket);
 
     document.querySelectorAll('[data-toast]').forEach((toast) => {
         window.setTimeout(() => toast.remove(), 4500);

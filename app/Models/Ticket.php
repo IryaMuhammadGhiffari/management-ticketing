@@ -49,6 +49,8 @@ class Ticket extends Model
         'alasan_pembatalan',
         'catatan',
         'foto_url',
+        'pic_perbaikan',
+        'foto_bukti_perbaikan',
     ];
 
     protected function casts(): array

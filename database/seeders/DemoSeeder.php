@@ -53,142 +53,79 @@ class DemoSeeder extends Seeder
         );
         $director->syncRoles(['director']);
 
-        $mentawai = Client::updateOrCreate(
-            ['name' => 'Bapenda Kabupaten Kepulauan Mentawai'],
-            [
-                'regency' => 'Kepulauan Mentawai',
-                'province' => 'Sumatera Barat',
-                'pic_name' => 'Yohanes Siritoitet',
-                'pic_phone' => '0812-6600-1001',
-                'whatsapp_group_name' => 'EGZY - Bapenda Mentawai',
-                'is_active' => true,
-            ]
-        );
+        $clients = collect([
+            ['name' => 'Bapenda Kabupaten Sleman', 'regency' => 'Sleman', 'province' => 'DI Yogyakarta', 'pic' => 'PIC Sleman', 'phone' => '0812-0000-0145', 'group' => 'EGZY - Bapenda Sleman'],
+            ['name' => 'Bapenda Kota Sukabumi', 'regency' => 'Sukabumi', 'province' => 'Jawa Barat', 'pic' => 'PIC Sukabumi', 'phone' => '0812-0000-0117', 'group' => 'EGZY - Bapenda Sukabumi'],
+            ['name' => 'Bapenda Sumatera Barat', 'regency' => 'Padang', 'province' => 'Sumatera Barat', 'pic' => 'PIC Sumbar', 'phone' => '0812-0000-0101', 'group' => 'EGZY - Bapenda Sumbar'],
+            ['name' => 'Dinas Pendapatan Kota Surabaya', 'regency' => 'Surabaya', 'province' => 'Jawa Timur', 'pic' => 'PIC Surabaya', 'phone' => '0812-0000-0132', 'group' => 'EGZY - Dispenda Surabaya'],
+            ['name' => 'SAMSAT Kota Makassar', 'regency' => 'Makassar', 'province' => 'Sulawesi Selatan', 'pic' => 'PIC Makassar', 'phone' => '0812-0000-0153', 'group' => 'EGZY - SAMSAT Makassar'],
+            ['name' => 'UPTD SAMSAT Kota Bandung', 'regency' => 'Bandung', 'province' => 'Jawa Barat', 'pic' => 'PIC Bandung', 'phone' => '0812-0000-0124', 'group' => 'EGZY - SAMSAT Bandung'],
+        ])->map(function (array $c): Client {
+            return Client::updateOrCreate(
+                ['name' => $c['name']],
+                [
+                    'regency' => $c['regency'],
+                    'province' => $c['province'],
+                    'pic_name' => $c['pic'],
+                    'pic_phone' => $c['phone'],
+                    'whatsapp_group_name' => $c['group'],
+                    'is_active' => true,
+                ]
+            );
+        })->values();
 
-        $sawahlunto = Client::updateOrCreate(
-            ['name' => 'Bapenda Kota Sawahlunto'],
-            [
-                'regency' => 'Sawahlunto',
-                'province' => 'Sumatera Barat',
-                'pic_name' => 'Rina Marlina',
-                'pic_phone' => '0812-6600-2002',
-                'whatsapp_group_name' => 'EGZY - Bapenda Sawahlunto',
-                'is_active' => true,
-            ]
-        );
-
-        $this->contract($mentawai, [
-            'pks_number' => 'PKS/012/EGZY-MTW/2026',
+        $this->contract($clients[0], [
+            'pks_number' => 'PKS/0145/EGZY-SLM/2026',
             'starts_at' => '2026-01-01',
             'ends_at' => '2026-12-31',
             'status' => 'include',
             'calculation_basis' => 'work_hours',
             'service_months' => 12,
             'media_communication' => 'Grup WhatsApp dan telepon PIC',
-        ], [
-            'P1' => [2, 8],
-            'P2' => [4, 24],
-            'P3' => [8, 48],
-            'P4' => [16, 72],
-        ], '08:00', '16:00');
+        ], ['P1' => [2, 8], 'P2' => [4, 24], 'P3' => [8, 48], 'P4' => [16, 72]], '08:00', '16:00');
 
-        $this->contract($sawahlunto, [
-            'pks_number' => 'PKS/027/EGZY-SWL/2026',
+        $this->contract($clients[1], [
+            'pks_number' => 'PKS/0117/EGZY-SKB/2026',
             'starts_at' => '2026-02-01',
             'ends_at' => '2027-01-31',
             'status' => 'subscription',
             'calculation_basis' => 'work_hours',
             'service_months' => 12,
             'media_communication' => 'Grup WhatsApp dan kunjungan mitra',
-        ], [
-            'P1' => [1, 6],
-            'P2' => [3, 18],
-            'P3' => [6, 36],
-            'P4' => [12, 60],
-        ], '08:00', '17:00');
+        ], ['P1' => [1, 6], 'P2' => [3, 18], 'P3' => [6, 36], 'P4' => [12, 60]], '08:00', '17:00');
 
-        $mentawaiOffice = Location::updateOrCreate(
-            ['client_id' => $mentawai->id, 'name' => 'Kantor Bapenda Mentawai'],
-            [
-                'address' => 'Jl. Raya Tuapejat, Tuapejat',
-                'regency' => 'Kepulauan Mentawai',
-                'province' => 'Sumatera Barat',
-                'latitude' => -2.0333000,
-                'longitude' => 99.6500000,
-                'is_active' => true,
-            ]
-        );
+        $locations = collect([
+            [$clients[0], 'Bapenda Kabupaten Sleman', 'Sleman', 'DI Yogyakarta', -7.716165, 110.355403],
+            [$clients[1], 'Bapenda Kota Sukabumi', 'Sukabumi', 'Jawa Barat', -6.927736, 106.929924],
+            [$clients[2], 'Bapenda Sumatera Barat', 'Padang', 'Sumatera Barat', -0.947083, 100.417181],
+            [$clients[3], 'Dinas Pendapatan Kota Surabaya', 'Surabaya', 'Jawa Timur', -7.257472, 112.752088],
+            [$clients[4], 'SAMSAT Kota Makassar', 'Makassar', 'Sulawesi Selatan', -5.147665, 119.432732],
+            [$clients[5], 'UPTD SAMSAT Kota Bandung', 'Bandung', 'Jawa Barat', -6.917464, 107.619125],
+        ])->map(function (array $row): Location {
+            [$client, $name, $regency, $province, $lat, $lng] = $row;
 
-        $siberut = Location::updateOrCreate(
-            ['client_id' => $mentawai->id, 'name' => 'Kantor Camat Siberut Selatan'],
-            [
-                'address' => 'Jl. Pelabuhan Muara Siberut',
-                'regency' => 'Kepulauan Mentawai',
-                'province' => 'Sumatera Barat',
-                'latitude' => -1.9833000,
-                'longitude' => 99.2167000,
-                'is_active' => true,
-            ]
-        );
-
-        $tuapejatMarket = Location::updateOrCreate(
-            ['client_id' => $mentawai->id, 'name' => 'Pasar Tuapejat'],
-            [
-                'address' => 'Jl. Pasar Tuapejat',
-                'regency' => 'Kepulauan Mentawai',
-                'province' => 'Sumatera Barat',
-                'latitude' => -2.0189000,
-                'longitude' => 99.6436000,
-                'is_active' => true,
-            ]
-        );
-
-        $sawahluntoOffice = Location::updateOrCreate(
-            ['client_id' => $sawahlunto->id, 'name' => 'Kantor Bapenda Sawahlunto'],
-            [
-                'address' => 'Jl. Ahmad Yani No. 1, Sawahlunto',
-                'regency' => 'Sawahlunto',
-                'province' => 'Sumatera Barat',
-                'latitude' => -0.6828000,
-                'longitude' => 100.7783000,
-                'is_active' => true,
-            ]
-        );
-
-        $lembahSegar = Location::updateOrCreate(
-            ['client_id' => $sawahlunto->id, 'name' => 'Kantor Camat Lembah Segar'],
-            [
-                'address' => 'Jl. Soekarno-Hatta, Lembah Segar',
-                'regency' => 'Sawahlunto',
-                'province' => 'Sumatera Barat',
-                'latitude' => -0.6736000,
-                'longitude' => 100.7733000,
-                'is_active' => true,
-            ]
-        );
-
-        $terminal = Location::updateOrCreate(
-            ['client_id' => $sawahlunto->id, 'name' => 'Terminal Muaro Kalaban'],
-            [
-                'address' => 'Jl. Lintas Sumatera, Muaro Kalaban',
-                'regency' => 'Sawahlunto',
-                'province' => 'Sumatera Barat',
-                'latitude' => -0.7064000,
-                'longitude' => 100.7689000,
-                'is_active' => true,
-            ]
-        );
+            return Location::updateOrCreate(
+                ['client_id' => $client->id, 'name' => $name],
+                [
+                    'address' => $name,
+                    'regency' => $regency,
+                    'province' => $province,
+                    'latitude' => $lat,
+                    'longitude' => $lng,
+                    'is_active' => true,
+                ]
+            );
+        })->values();
 
         $units = collect([
-            ['MTW-KIOSK-001', 'Kiosk 21 inci', $mentawaiOffice, '2026-01-15', '2027-01-14', 'include', '2.4.1'],
-            ['MTW-KIOSK-002', 'Kiosk 21 inci', $siberut, '2026-02-01', '2027-01-31', 'include', '2.4.1'],
-            ['MTW-KIOSK-003', 'Kiosk 21 inci', $tuapejatMarket, '2026-03-10', '2027-03-09', 'include', '2.4.0'],
-            ['SWL-KIOSK-001', 'Kiosk 21 inci', $sawahluntoOffice, '2026-02-01', '2027-01-31', 'subscription', '2.4.1'],
-            ['SWL-KIOSK-002', 'Kiosk 21 inci', $lembahSegar, '2026-03-01', '2027-02-28', 'subscription', '2.4.1'],
-            ['SWL-KIOSK-003', 'Kiosk 21 inci', $terminal, '2026-04-01', '2027-03-31', 'subscription', '2.3.8'],
+            ['EGZ-KSK-0145', 'Kiosk 21 inci', $locations[0], '2026-01-15', '2027-01-14', 'include', '2.4.1'],
+            ['EGZ-KSK-0117', 'Kiosk 21 inci', $locations[1], '2026-02-01', '2027-01-31', 'subscription', '2.4.1'],
+            ['EGZ-KSK-0101', 'Kiosk 21 inci', $locations[2], '2026-03-10', '2027-03-09', 'include', '2.4.0'],
+            ['EGZ-KSK-0132', 'Kiosk 21 inci', $locations[3], '2026-02-01', '2027-01-31', 'subscription', '2.4.1'],
+            ['EGZ-KSK-0153', 'Kiosk 21 inci', $locations[4], '2026-03-01', '2027-02-28', 'subscription', '2.4.1'],
+            ['EGZ-KSK-0124', 'Kiosk 21 inci', $locations[5], '2026-04-01', '2027-03-31', 'subscription', '2.3.8'],
         ])->mapWithKeys(function (array $row): array {
             [$serial, $type, $location, $bast, $end, $status, $version] = $row;
-
             $unit = Unit::updateOrCreate(
                 ['serial_number' => $serial],
                 [
@@ -235,7 +172,7 @@ class DemoSeeder extends Seeder
         $tickets = [
             [
                 'nomor' => 'TKT-2612-0001',
-                'unit' => 'MTW-KIOSK-001',
+                'unit' => 'EGZ-KSK-0145',
                 'category' => 'Perangkat keras|KTP reader',
                 'priority' => Priority::P1,
                 'status' => TicketStatus::InProgress,
@@ -249,7 +186,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0002',
-                'unit' => 'SWL-KIOSK-002',
+                'unit' => 'EGZ-KSK-0117',
                 'category' => 'Perangkat keras|Printer',
                 'priority' => Priority::P2,
                 'status' => TicketStatus::WaitingThirdParty,
@@ -263,7 +200,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0003',
-                'unit' => 'MTW-KIOSK-003',
+                'unit' => 'EGZ-KSK-0101',
                 'category' => 'Aplikasi kiosk|Hang',
                 'priority' => Priority::P2,
                 'status' => TicketStatus::New,
@@ -274,7 +211,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0004',
-                'unit' => 'SWL-KIOSK-001',
+                'unit' => 'EGZ-KSK-0132',
                 'category' => 'Transaksi|Gangguan host Bank Nagari',
                 'priority' => Priority::P1,
                 'status' => TicketStatus::WaitingThirdParty,
@@ -288,7 +225,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0005',
-                'unit' => 'MTW-KIOSK-002',
+                'unit' => 'EGZ-KSK-0153',
                 'category' => 'Jaringan dan M2M|Mobile router',
                 'priority' => Priority::P1,
                 'status' => TicketStatus::Closed,
@@ -304,7 +241,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0006',
-                'unit' => 'SWL-KIOSK-002',
+                'unit' => 'EGZ-KSK-0117',
                 'category' => 'Perangkat keras|Layar/sentuh',
                 'priority' => Priority::P3,
                 'status' => TicketStatus::Closed,
@@ -320,7 +257,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0007',
-                'unit' => 'MTW-KIOSK-001',
+                'unit' => 'EGZ-KSK-0145',
                 'category' => 'Permintaan layanan|Pelatihan operator',
                 'priority' => Priority::P4,
                 'status' => TicketStatus::Cancelled,
@@ -333,7 +270,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0008',
-                'unit' => 'SWL-KIOSK-003',
+                'unit' => 'EGZ-KSK-0124',
                 'category' => 'MDM|Un-enroll',
                 'priority' => Priority::P2,
                 'status' => TicketStatus::Triaged,
@@ -345,7 +282,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0009',
-                'unit' => 'MTW-KIOSK-003',
+                'unit' => 'EGZ-KSK-0101',
                 'category' => 'Perangkat keras|Barcode scanner',
                 'priority' => Priority::P3,
                 'status' => TicketStatus::AwaitingConfirmation,
@@ -360,7 +297,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0010',
-                'unit' => 'SWL-KIOSK-001',
+                'unit' => 'EGZ-KSK-0132',
                 'category' => 'Perangkat keras|UPS',
                 'priority' => Priority::P3,
                 'status' => TicketStatus::AwaitingApproval,
@@ -374,7 +311,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0011',
-                'unit' => 'MTW-KIOSK-002',
+                'unit' => 'EGZ-KSK-0153',
                 'category' => 'Jaringan dan M2M|Kabel LAN',
                 'priority' => Priority::P4,
                 'status' => TicketStatus::Closed,
@@ -390,7 +327,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0012',
-                'unit' => 'SWL-KIOSK-002',
+                'unit' => 'EGZ-KSK-0117',
                 'category' => 'Perangkat keras|Kamera',
                 'priority' => Priority::P2,
                 'status' => TicketStatus::New,
@@ -401,7 +338,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0013',
-                'unit' => 'MTW-KIOSK-001',
+                'unit' => 'EGZ-KSK-0145',
                 'category' => 'Perangkat keras|Contactless card reader',
                 'priority' => Priority::P2,
                 'status' => TicketStatus::InProgress,
@@ -415,7 +352,7 @@ class DemoSeeder extends Seeder
             ],
             [
                 'nomor' => 'TKT-2612-0014',
-                'unit' => 'SWL-KIOSK-003',
+                'unit' => 'EGZ-KSK-0124',
                 'category' => 'Aplikasi kiosk|Tampilan tidak sesuai',
                 'priority' => Priority::P3,
                 'status' => TicketStatus::Closed,
@@ -443,7 +380,7 @@ class DemoSeeder extends Seeder
                     'waktu_laporan' => $data['reported'],
                     'waktu_input' => $data['reported']->copy()->addMinutes(8),
                     'pelapor_nama' => $data['reporter'],
-                    'pelapor_kontak' => $data['unit'] === 'MTW-KIOSK-001' ? '0812-6600-1001' : '0812-6600-2002',
+                    'pelapor_kontak' => $data['unit'] === 'EGZ-KSK-0145' ? '0812-6600-1001' : '0812-6600-2002',
                     'jalur' => 'lengkap',
                     'kategori_id' => $category?->id,
                     'penyebab' => $data['cause'] ?? null,
@@ -502,7 +439,7 @@ class DemoSeeder extends Seeder
             }
         }
 
-        $this->command?->info('Data demo dimuat: 2 klien, 2 kontrak, 6 unit, 14 tiket.');
+        $this->command?->info('Data demo dimuat: 6 klien, 2 kontrak, 6 unit, 14 tiket.');
     }
 
     /**
