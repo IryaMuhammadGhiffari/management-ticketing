@@ -66,7 +66,6 @@
         <div class="egzy-container egzy-header__inner">
             <div class="egzy-brand" aria-label="EGZY Support Center">
                 <img src="{{ asset('images/logo-egzy.png') }}" alt="EGZY" class="egzy-logo-img">
-                <span class="egzy-brand__name">EGZY</span>
                 <span class="egzy-brand__dot" aria-hidden="true">●</span>
                 <span class="egzy-brand__sub">SUPPORT CENTER</span>
             </div>
