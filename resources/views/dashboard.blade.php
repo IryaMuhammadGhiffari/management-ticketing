@@ -94,17 +94,22 @@
 
     <main class="egzy-main">
         <div class="egzy-container">
-            <section class="egzy-hero">
-                <div>
+            <section class="egzy-hero" data-hero>
+                <div class="egzy-hero__ambient" aria-hidden="true">
+                    <div class="egzy-hero__blob egzy-hero__blob--a"></div>
+                    <div class="egzy-hero__blob egzy-hero__blob--b"></div>
+                    <div class="egzy-hero__grid"></div>
+                </div>
+                <div class="egzy-hero__copy egzy-reveal">
                     <p class="egzy-eyebrow">Dashboard / Tiket</p>
-                    <h1>Selesaikan kendala, <span>pahami polanya</span></h1>
+                    <h1>Selesaikan kendala, <span class="egzy-hero__accent">pahami polanya</span></h1>
                     <p class="egzy-lede">
                         Lihat tiket yang masuk, selesaikan yang tertunda, dan temukan jenis kerusakan
                         yang paling sering muncul setiap bulan.
                     </p>
                 </div>
 
-                <div class="egzy-hero__meta" aria-label="Periode aktif">
+                <div class="egzy-hero__meta egzy-reveal egzy-reveal--delay" aria-label="Periode aktif">
                     <span class="egzy-label">Periode</span>
                     <strong>{{ $monthOptions[$filters['bulan']] ?? $filters['bulan'] }}</strong>
                     <span>{{ number_format($summary['total'], 0, ',', '.') }} tiket tercatat</span>

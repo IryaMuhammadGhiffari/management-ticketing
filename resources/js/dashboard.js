@@ -158,3 +158,25 @@ if (dashboard) {
         window.setTimeout(() => toast.remove(), 4500);
     });
 }
+
+
+const hero = document.querySelector('[data-hero]');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (hero && !reduceMotion) {
+    let raf = 0;
+    hero.addEventListener('pointermove', (e) => {
+        if (raf) return;
+        raf = window.requestAnimationFrame(() => {
+            const r = hero.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width - 0.5) * 14;
+            const y = ((e.clientY - r.top) / r.height - 0.5) * 14;
+            hero.style.setProperty('--hero-mx', x.toFixed(2) + 'px');
+            hero.style.setProperty('--hero-my', y.toFixed(2) + 'px');
+            raf = 0;
+        });
+    });
+    hero.addEventListener('pointerleave', () => {
+        hero.style.setProperty('--hero-mx', '0px');
+        hero.style.setProperty('--hero-my', '0px');
+    });
+}
