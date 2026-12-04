@@ -30,12 +30,11 @@ function dashboardTicket(array $attributes = []): Ticket
 it('menampilkan dashboard tiket dengan data terbaru', function () {
     $ticket = dashboardTicket();
 
-    $this->get('/')
-        ->assertOk()
-        ->assertSee('Selesaikan kendala')
-        ->assertSee('pahami polanya')
-        ->assertSee('SUPPORT CENTER')
-        ->assertSee('https://egzy-care-hub.base44.app/', false)
+    $response = $this->get('/');
+
+    $response->assertOk()
+        ->assertSee('dashboard-root', false)
+        ->assertSee('window.__DASHBOARD__', false)
         ->assertSee('Perangkat keras')
         ->assertSee('Printer')
         ->assertSee($ticket->nomor_tiket);

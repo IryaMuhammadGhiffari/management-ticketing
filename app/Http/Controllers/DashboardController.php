@@ -53,6 +53,11 @@ class DashboardController extends Controller
             'serviceTypeOptions' => ServiceType::options(),
             'statusOptions' => DashboardStatus::options(),
             'openTicketId' => $request->integer('open') ?: null,
+            'csrf' => csrf_token(),
+            'updateUrlTemplate' => route('dashboard.tickets.status', ['ticket' => '__ID__']),
+            'statusSaved' => session('status_saved'),
+            'currentMonth' => now()->format('Y-m'),
+            'logoUrl' => asset('images/logo-egzy.png'),
         ]);
     }
 
