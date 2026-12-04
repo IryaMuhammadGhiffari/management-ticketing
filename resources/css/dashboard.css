@@ -301,3 +301,22 @@ html.dark .egzy-toast{background:#1f1f1f;border:1px solid var(--border)}
 .egzy-select-item[data-state="checked"]{font-weight:600}
 .egzy-select-indicator{position:absolute;right:10px;display:inline-flex;align-items:center;color:var(--green)}
 .egzy-select-scroll{display:flex;align-items:center;justify-content:center;height:28px;color:var(--muted);cursor:default}
+
+/* Drawer detail layout */
+.egzy-detail-card{padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--bg-soft);margin-bottom:16px}
+.egzy-detail-card--form{background:var(--card)}
+.egzy-detail-card > .egzy-label{margin-bottom:12px}
+.egzy-detail-list{display:flex;flex-direction:column;gap:0}
+.egzy-detail-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.egzy-detail-row:last-child{padding-bottom:0;border-bottom:0}
+.egzy-detail-row span{color:var(--muted);flex:0 0 auto}
+.egzy-detail-row strong{color:var(--text);font-weight:600;text-align:right;word-break:break-word}
+.egzy-detail-row--stack{flex-direction:column;align-items:flex-start}
+.egzy-detail-row--stack strong,.egzy-detail-row--stack .egzy-repair-thumb{width:100%}
+.egzy-detail-text{margin:0;font-size:14px;line-height:1.75;color:var(--text);white-space:pre-wrap}
+.egzy-link{color:var(--green);text-decoration:none}
+.egzy-link:hover{text-decoration:underline}
+.egzy-fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+.egzy-fieldset > .egzy-label{margin-bottom:10px}
+.egzy-detail-form .egzy-field{margin-bottom:16px}
+.egzy-detail-form .egzy-field:last-of-type{margin-bottom:0}

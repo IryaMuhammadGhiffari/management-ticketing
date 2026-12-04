@@ -345,61 +345,81 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
               <Chip color={ticket.service_color} label={ticket.service_label} />
               <Level color={ticket.priority_color} label={ticket.priority} />
             </div>
+
             {ticket.photo ? (
               <div className="egzy-photo"><img src={ticket.photo} alt="Foto laporan tiket" onError={(e)=>{ e.currentTarget.parentElement.style.display='none'; }} /></div>
             ) : null}
-            <div className="egzy-detail-grid">
-              <div><span className="egzy-label">Lokasi</span><strong>{ticket.location}</strong></div>
-              <div><span className="egzy-label">Unit</span><strong>{ticket.unit}</strong></div>
-              <div><span className="egzy-label">Dilaporkan</span><strong>{ticket.date_label}</strong></div>
-            </div>
-            <section className="egzy-section"><p className="egzy-label">Deskripsi</p><p>{ticket.description || '—'}</p></section>
-            <section className="egzy-section"><p className="egzy-label">Kontak pelapor</p><div className="egzy-contact"><strong>{ticket.reporter || '—'}</strong><a href={ticket.contact ? 'tel:'+ticket.contact : undefined}>{ticket.contact || '—'}</a></div></section>
+
+            <section className="egzy-detail-card">
+              <p className="egzy-label">Informasi tiket</p>
+              <div className="egzy-detail-list">
+                <div className="egzy-detail-row"><span>Lokasi</span><strong>{ticket.location || '—'}</strong></div>
+                <div className="egzy-detail-row"><span>Unit</span><strong>{ticket.unit || '—'}</strong></div>
+                <div className="egzy-detail-row"><span>Dilaporkan</span><strong>{ticket.date_label || '—'}</strong></div>
+                <div className="egzy-detail-row"><span>Pelapor</span><strong>{ticket.reporter || '—'}</strong></div>
+                <div className="egzy-detail-row"><span>Kontak</span><strong>{ticket.contact ? <a href={'tel:'+ticket.contact} className="egzy-link">{ticket.contact}</a> : '—'}</strong></div>
+              </div>
+            </section>
+
+            <section className="egzy-detail-card">
+              <p className="egzy-label">Deskripsi kendala</p>
+              <p className="egzy-detail-text">{ticket.description || 'Tidak ada deskripsi.'}</p>
+            </section>
+
             {(hasRepairPic || hasRepairPhoto) ? (
-              <section className="egzy-section">
+              <section className="egzy-detail-card">
                 <p className="egzy-label">Bukti perbaikan</p>
-                <div className="egzy-repair-info">
-                  {hasRepairPic ? <div className="egzy-repair-info__row"><User size={16} /><div><span>PIC perbaikan</span><strong>{ticket.repair_pic}</strong></div></div> : null}
-                  {hasRepairPhoto ? <div className="egzy-repair-info__row"><ImageIcon size={16} /><div><span>Foto bukti</span><div className="egzy-repair-thumb"><img src={ticket.repair_photo} alt="Foto bukti perbaikan" /></div></div></div> : null}
+                <div className="egzy-detail-list">
+                  {hasRepairPic ? <div className="egzy-detail-row"><span>PIC perbaikan</span><strong>{ticket.repair_pic}</strong></div> : null}
+                  {hasRepairPhoto ? <div className="egzy-detail-row egzy-detail-row--stack"><span>Foto bukti</span><div className="egzy-repair-thumb"><img src={ticket.repair_photo} alt="Foto bukti perbaikan" /></div></div> : null}
                 </div>
               </section>
             ) : null}
-            <form method="POST" action={action} encType="multipart/form-data">
-              <input type="hidden" name="_token" value={csrf} />
-              {['bulan','jenis','lokasi','status'].map(k => filters[k] ? <input key={k} type="hidden" name={k} value={filters[k]} /> : null)}
-              <fieldset className="egzy-section" style={{border:0,padding:0,marginInline:0}}>
-                <legend className="egzy-label" style={{padding:0}}>Ubah status</legend>
-                <RadioGroup.Root className="egzy-status-grid" name="dashboard_status" value={status} onValueChange={setStatus} required>
-                  {Object.entries(statusOptions).map(([val,label]) => {
-                    const colorMap = {baru:'#38BDF8',dikerjakan:'#F59E0B',menunggu:'#A78BFA',selesai:'#2EF08A'};
-                    const c = colorMap[val] || '#999';
-                    return (
-                      <RadioGroup.Item key={val} value={val} asChild>
-                        <label className="egzy-status-choice" style={{'--choice-color': c}}>
-                          <span className="egzy-radio-dot" aria-hidden="true"></span>
-                          <span className="egzy-dot" aria-hidden="true"></span>
-                          <span>{label}</span>
-                        </label>
-                      </RadioGroup.Item>
-                    );
-                  })}
-                </RadioGroup.Root>
-              </fieldset>
-              <div className="egzy-section">
-                <label className="egzy-label" htmlFor="drawer-pic-perbaikan">PIC perbaikan</label>
-                <input id="drawer-pic-perbaikan" className="egzy-input" type="text" name="pic_perbaikan" maxLength={255} placeholder="Nama petugas yang memperbaiki" value={pic} onChange={e=>setPic(e.target.value)} />
-              </div>
-              <div className="egzy-section">
-                <label className="egzy-label" htmlFor="drawer-repair-file">Foto bukti perbaikan</label>
-                <label className="egzy-file"><input key={fileKey} id="drawer-repair-file" type="file" name="foto_bukti_perbaikan" accept="image/*" /></label>
-                <p className="egzy-help">JPG/PNG, maks. 2 MB. Kosongkan jika tidak ingin mengubah foto.</p>
-              </div>
-              <div className="egzy-section">
-                <label className="egzy-label" htmlFor="drawer-notes">Catatan</label>
-                <textarea id="drawer-notes" name="catatan" maxLength={5000} placeholder="Tambahkan catatan penanganan..." value={notes} onChange={e=>setNotes(e.target.value)} />
-              </div>
-              <button className="egzy-btn egzy-btn--primary egzy-drawer__save" type="submit">Simpan</button>
-            </form>
+
+            <section className="egzy-detail-card egzy-detail-card--form">
+              <p className="egzy-label">Update penanganan</p>
+              <form method="POST" action={action} encType="multipart/form-data" className="egzy-detail-form">
+                <input type="hidden" name="_token" value={csrf} />
+                {['bulan','jenis','lokasi','status'].map(k => filters[k] ? <input key={k} type="hidden" name={k} value={filters[k]} /> : null)}
+
+                <fieldset className="egzy-fieldset">
+                  <legend className="egzy-label">Status</legend>
+                  <RadioGroup.Root className="egzy-status-grid" name="dashboard_status" value={status} onValueChange={setStatus} required>
+                    {Object.entries(statusOptions).map(([val,label]) => {
+                      const colorMap = {baru:'#38BDF8',dikerjakan:'#F59E0B',menunggu:'#A78BFA',selesai:'#2EF08A'};
+                      const c = colorMap[val] || '#999';
+                      return (
+                        <RadioGroup.Item key={val} value={val} asChild>
+                          <label className="egzy-status-choice" style={{'--choice-color': c}}>
+                            <span className="egzy-radio-dot" aria-hidden="true"></span>
+                            <span className="egzy-dot" aria-hidden="true"></span>
+                            <span>{label}</span>
+                          </label>
+                        </RadioGroup.Item>
+                      );
+                    })}
+                  </RadioGroup.Root>
+                </fieldset>
+
+                <div className="egzy-field">
+                  <label className="egzy-label" htmlFor="drawer-pic-perbaikan">PIC perbaikan</label>
+                  <input id="drawer-pic-perbaikan" className="egzy-input" type="text" name="pic_perbaikan" maxLength={255} placeholder="Nama petugas yang memperbaiki" value={pic} onChange={e=>setPic(e.target.value)} />
+                </div>
+
+                <div className="egzy-field">
+                  <label className="egzy-label" htmlFor="drawer-repair-file">Foto bukti perbaikan</label>
+                  <label className="egzy-file"><input key={fileKey} id="drawer-repair-file" type="file" name="foto_bukti_perbaikan" accept="image/*" /></label>
+                  <p className="egzy-help">JPG/PNG, maks. 2 MB. Kosongkan jika tidak ingin mengubah foto.</p>
+                </div>
+
+                <div className="egzy-field">
+                  <label className="egzy-label" htmlFor="drawer-notes">Catatan</label>
+                  <textarea id="drawer-notes" name="catatan" maxLength={5000} placeholder="Tambahkan catatan penanganan..." value={notes} onChange={e=>setNotes(e.target.value)} />
+                </div>
+
+                <button className="egzy-btn egzy-btn--primary egzy-drawer__save" type="submit">Simpan perubahan</button>
+              </form>
+            </section>
           </div>
         </Dialog.Content>
       </Dialog.Portal>
