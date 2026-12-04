@@ -77,7 +77,7 @@
                     data-theme-toggle
                     aria-label="Aktifkan mode terang"
                 >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <i data-lucide="sun" aria-hidden="true"></i>
                 </button>
                 <a
                     class="egzy-btn egzy-btn--primary"
@@ -85,7 +85,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    <i data-lucide="plus" aria-hidden="true"></i>
                     Buat Tiket
                 </a>
             </div>
@@ -316,9 +316,9 @@
 
                     <div class="egzy-table-actions no-print">
                         <a class="egzy-btn egzy-btn--ghost egzy-btn--small" href="{{ route('dashboard.export', $exportQuery) }}">
-                            Ekspor CSV
+                            <i data-lucide="download" aria-hidden="true"></i> Ekspor CSV
                         </a>
-                        <button class="egzy-btn egzy-btn--ghost egzy-btn--small" type="button" data-print>Cetak</button>
+                        <button class="egzy-btn egzy-btn--ghost egzy-btn--small" type="button" data-print><i data-lucide="printer" aria-hidden="true"></i> Cetak</button>
                     </div>
                 </div>
 
@@ -390,7 +390,7 @@
                 <h2 id="drawer-issue">Detail kendala</h2>
             </div>
             <button class="egzy-drawer__close" type="button" data-drawer-close aria-label="Tutup detail">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                <i data-lucide="x" aria-hidden="true"></i>
             </button>
         </div>
 
@@ -442,14 +442,14 @@
                 <p class="egzy-label">Bukti perbaikan</p>
                 <div class="egzy-repair-info">
                     <div class="egzy-repair-info__row" id="drawer-repair-pic-row" hidden>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <i data-lucide="user" aria-hidden="true"></i>
                         <div>
                             <span>PIC perbaikan</span>
                             <strong id="drawer-repair-pic-display">-</strong>
                         </div>
                     </div>
                     <div class="egzy-repair-info__row" id="drawer-repair-photo-row" hidden>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                        <i data-lucide="image" aria-hidden="true"></i>
                         <div>
                             <span>Foto bukti</span>
                             <div class="egzy-repair-thumb">
