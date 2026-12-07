@@ -31,6 +31,8 @@ class Ticket extends Model
         'waktu_input',
         'pelapor_nama',
         'pelapor_kontak',
+        'pelapor_email',
+        'external_id',
         'jalur',
         'kategori_id',
         'penyebab',

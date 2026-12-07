@@ -258,6 +258,7 @@ class DashboardController extends Controller
             'description' => $ticket->deskripsi,
             'reporter' => $ticket->pelapor_nama,
             'contact' => $ticket->pelapor_kontak,
+            'reporter_email' => $ticket->pelapor_email,
             'photo' => $ticket->foto_url,
             'repair_photo' => $ticket->foto_bukti_perbaikan,
             'repair_pic' => $ticket->pic_perbaikan,

@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'egzy_intake' => [
+        'token' => env('EGZY_INTAKE_TOKEN'),
+    ],
+
 ];

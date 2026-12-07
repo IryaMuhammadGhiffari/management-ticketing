@@ -358,6 +358,7 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
                 <div className="egzy-detail-row"><span>Dilaporkan</span><strong>{ticket.date_label || '—'}</strong></div>
                 <div className="egzy-detail-row"><span>Pelapor</span><strong>{ticket.reporter || '—'}</strong></div>
                 <div className="egzy-detail-row"><span>Kontak</span><strong>{ticket.contact ? <a href={'tel:'+ticket.contact} className="egzy-link">{ticket.contact}</a> : '—'}</strong></div>
+                <div className="egzy-detail-row"><span>Email</span><strong>{ticket.reporter_email ? <a href={'mailto:'+ticket.reporter_email} className="egzy-link">{ticket.reporter_email}</a> : '—'}</strong></div>
               </div>
             </section>
 
