@@ -81,7 +81,23 @@ class DashboardController extends Controller
             // BOM + separator hint supaya Excel (locale Indonesia) memecah kolom dengan benar.
             fwrite($output, "\xEF\xBB\xBF");
             fwrite($output, "sep=;\n");
-            fputcsv($output, ['No. Tiket', 'Tanggal', 'Jenis', 'Kendala', 'Lokasi', 'Tingkat', 'Status'], ';');
+            fputcsv($output, [
+                'No. Tiket',
+                'Tanggal Laporan',
+                'Jenis Layanan',
+                'Kendala',
+                'Deskripsi',
+                'Lokasi',
+                'Unit',
+                'Tingkat',
+                'Status',
+                'Pelapor',
+                'Kontak',
+                'Email Pelapor',
+                'PIC Perbaikan',
+                'Catatan',
+                'Selesai Pada',
+            ], ';');
 
             foreach ($rows as $row) {
                 fputcsv($output, [
@@ -89,9 +105,17 @@ class DashboardController extends Controller
                     $row['date_label'],
                     $row['service_label'],
                     $row['issue'],
+                    $row['description'],
                     $row['location'],
+                    $row['unit'],
                     $row['priority'],
                     $row['status_label'],
+                    $row['reporter'],
+                    $row['contact'],
+                    $row['reporter_email'],
+                    $row['repair_pic'],
+                    $row['notes'],
+                    $row['completed_at'] ? \Carbon\CarbonImmutable::parse($row['completed_at'])->locale('id')->translatedFormat('d M Y H:i') : '',
                 ], ';');
             }
 
