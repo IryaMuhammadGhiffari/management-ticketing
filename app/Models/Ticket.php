@@ -53,6 +53,9 @@ class Ticket extends Model
         'foto_url',
         'pic_perbaikan',
         'foto_bukti_perbaikan',
+        'lat',
+        'lng',
+        'akurasi_m',
     ];
 
     protected function casts(): array
@@ -71,6 +74,9 @@ class Ticket extends Model
             'dalam_masa_layanan' => 'boolean',
             'dihitung_sla' => 'boolean',
             'jumlah_reopen' => 'integer',
+            'lat' => 'float',
+            'lng' => 'float',
+            'akurasi_m' => 'float',
         ];
     }
 

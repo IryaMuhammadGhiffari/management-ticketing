@@ -169,6 +169,23 @@ class DemoSeeder extends Seeder
             ->get()
             ->keyBy(fn (Category $category) => $category->name.'|'.$category->subcategory);
 
+        // TODO-KEPUTUSAN: koordinat hanya contoh.
+        $coords = [
+            'TKT-2612-0001' => ['lat' => -0.6821, 'lng' => 100.7772, 'akurasi_m' => 18.0],
+            'TKT-2612-0002' => ['lat' => -0.6818, 'lng' => 100.7775, 'akurasi_m' => 25.0],
+            'TKT-2612-0003' => ['lat' => -0.6823, 'lng' => 100.7769, 'akurasi_m' => 12.0],
+            'TKT-2612-0004' => ['lat' => -0.6819, 'lng' => 100.7771, 'akurasi_m' => 30.0],
+            'TKT-2612-0005' => ['lat' => -1.9922, 'lng' => 99.6031, 'akurasi_m' => 20.0],
+            'TKT-2612-0006' => ['lat' => -1.9918, 'lng' => 99.6028, 'akurasi_m' => 15.0],
+            'TKT-2612-0007' => ['lat' => -1.9925, 'lng' => 99.6034, 'akurasi_m' => 22.0],
+            'TKT-2612-0008' => ['lat' => -0.6751, 'lng' => 100.7842, 'akurasi_m' => 10.0],
+            'TKT-2612-0009' => ['lat' => -0.6748, 'lng' => 100.7839, 'akurasi_m' => 14.0],
+            'TKT-2612-0010' => ['lat' => -2.0121, 'lng' => 99.5882, 'akurasi_m' => 35.0],
+            'TKT-2612-0011' => ['lat' => -0.6892, 'lng' => 100.7711, 'akurasi_m' => 28.0],
+            'TKT-2612-0012' => ['lat' => -1.9783, 'lng' => 99.6212, 'akurasi_m' => 16.0],
+            // TKT-2612-0013, TKT-2612-0014: tanpa koordinat.
+        ];
+
         $tickets = [
             [
                 'nomor' => 'TKT-2612-0001',
@@ -372,6 +389,8 @@ class DemoSeeder extends Seeder
             $unit = $units[$data['unit']];
             $category = $categories[$data['category']] ?? null;
 
+            $coord = $coords[$data['nomor']] ?? null;
+
             $ticket = activity()->withoutLogs(fn (): Ticket => Ticket::updateOrCreate(
                 ['nomor_tiket' => $data['nomor']],
                 [
@@ -397,6 +416,9 @@ class DemoSeeder extends Seeder
                     'waktu_ditutup' => $data['closed'] ?? null,
                     'alasan_pembatalan' => $data['cancel_reason'] ?? null,
                     'jumlah_reopen' => 0,
+                    'lat' => $coord['lat'] ?? null,
+                    'lng' => $coord['lng'] ?? null,
+                    'akurasi_m' => $coord['akurasi_m'] ?? null,
                 ]
             ));
 

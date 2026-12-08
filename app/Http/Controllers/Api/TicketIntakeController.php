@@ -37,6 +37,9 @@ class TicketIntakeController extends Controller
             'pelapor_email' => ['nullable', 'email', 'max:255'],
             'foto_url' => ['nullable', 'string', 'max:2048'],
             'waktu_laporan' => ['nullable', 'date'],
+            'lat' => ['nullable', 'numeric', 'between:-90,90'],
+            'lng' => ['nullable', 'numeric', 'between:-180,180'],
+            'akurasi_m' => ['nullable', 'numeric', 'min:0', 'max:100000'],
         ]);
 
         if (! empty($data['external_id'])) {
@@ -78,6 +81,9 @@ class TicketIntakeController extends Controller
             $ticket->pelapor_kontak = $data['pelapor_kontak'] ?? null;
             $ticket->pelapor_email = $data['pelapor_email'] ?? null;
             $ticket->foto_url = $data['foto_url'] ?? null;
+            $ticket->lat = isset($data['lat']) ? (float) $data['lat'] : null;
+            $ticket->lng = isset($data['lng']) ? (float) $data['lng'] : null;
+            $ticket->akurasi_m = isset($data['akurasi_m']) ? (float) $data['akurasi_m'] : null;
             $ticket->jalur = 'lengkap';
             $ticket->sumber = 'web_intake';
             $ticket->prioritas = $priority;

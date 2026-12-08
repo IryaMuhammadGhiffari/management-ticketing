@@ -115,7 +115,7 @@ class DashboardController extends Controller
                     $row['reporter_email'],
                     $row['repair_pic'],
                     $row['notes'],
-                    $row['completed_at'] ? \Carbon\CarbonImmutable::parse($row['completed_at'])->locale('id')->translatedFormat('d M Y H:i') : '',
+                    $row['completed_at'] ? CarbonImmutable::parse($row['completed_at'])->locale('id')->translatedFormat('d M Y H:i') : '',
                 ], ';');
             }
 
@@ -290,6 +290,9 @@ class DashboardController extends Controller
             'notes' => $ticket->catatan,
             'completed_at' => $completedAt?->toIso8601String(),
             'category' => $ticket->category?->name,
+            'lat' => $ticket->lat !== null ? (float) $ticket->lat : null,
+            'lng' => $ticket->lng !== null ? (float) $ticket->lng : null,
+            'akurasi_m' => $ticket->akurasi_m !== null ? (float) $ticket->akurasi_m : null,
         ];
     }
 
