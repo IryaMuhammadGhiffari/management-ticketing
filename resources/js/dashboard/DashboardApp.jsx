@@ -318,8 +318,9 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
   const [pic, setPic] = useState(ticket?.repair_pic || '');
   const [notes, setNotes] = useState(ticket?.notes || '');
   const [fileKey, setFileKey] = useState(0);
+  const [fileError, setFileError] = useState('');
   useEffect(() => {
-    if (ticket) { setStatus(ticket.status || 'baru'); setPic(ticket.repair_pic || ''); setNotes(ticket.notes || ''); setFileKey(k=>k+1); }
+    if (ticket) { setStatus(ticket.status || 'baru'); setPic(ticket.repair_pic || ''); setNotes(ticket.notes || ''); setFileError(''); setFileKey(k=>k+1); }
   }, [ticket]);
   if (!ticket) return null;
   const action = (updateUrlTemplate || '').replace('__ID__', encodeURIComponent(ticket.id));
@@ -409,8 +410,26 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
 
                 <div className="egzy-field">
                   <label className="egzy-label" htmlFor="drawer-repair-file">Foto bukti perbaikan</label>
-                  <label className="egzy-file"><input key={fileKey} id="drawer-repair-file" type="file" name="foto_bukti_perbaikan" accept="image/*" /></label>
+                  <label className="egzy-file">
+                    <input
+                      key={fileKey}
+                      id="drawer-repair-file"
+                      type="file"
+                      name="foto_bukti_perbaikan"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file && file.size > 2 * 1024 * 1024) {
+                          setFileError('Ukuran foto melebihi 2 MB. Pilih foto yang lebih kecil.');
+                          setFileKey((k) => k + 1);
+                          return;
+                        }
+                        setFileError('');
+                      }}
+                    />
+                  </label>
                   <p className="egzy-help">JPG/PNG, maks. 2 MB. Kosongkan jika tidak ingin mengubah foto.</p>
+                  {fileError ? <p className="egzy-help" role="alert" style={{ color: '#f87171' }}>{fileError}</p> : null}
                 </div>
 
                 <div className="egzy-field">

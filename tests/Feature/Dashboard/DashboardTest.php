@@ -87,8 +87,12 @@ it('mengekspor csv sesuai filter bulan', function () {
 
     $response->assertOk();
 
-    expect($response->streamedContent())
-        ->toContain('Tanggal,Jenis,Kendala,Lokasi,Tingkat,Status')
+    $csv = $response->streamedContent();
+
+    expect($csv)
+        ->toContain('sep=;')
+        ->toContain('No. Tiket')
+        ->toContain('Tanggal;Jenis;Kendala;Lokasi;Tingkat;Status')
         ->toContain($ticket->nomor_tiket)
         ->toContain('Printer');
 });

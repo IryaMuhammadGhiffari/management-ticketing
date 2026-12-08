@@ -54,7 +54,7 @@ class DashboardController extends Controller
             'statusOptions' => DashboardStatus::options(),
             'openTicketId' => $request->integer('open') ?: null,
             'csrf' => csrf_token(),
-            'updateUrlTemplate' => route('dashboard.tickets.status', ['ticket' => '__ID__']),
+            'updateUrlTemplate' => route('dashboard.tickets.status', ['ticket' => '__ID__'], false),
             'statusSaved' => session('status_saved'),
             'currentMonth' => now()->format('Y-m'),
             'logoUrl' => asset('images/logo-egzy.png'),
@@ -78,20 +78,21 @@ class DashboardController extends Controller
                 return;
             }
 
-            // BOM supaya Excel membaca karakter Indonesia dengan benar.
+            // BOM + separator hint supaya Excel (locale Indonesia) memecah kolom dengan benar.
             fwrite($output, "\xEF\xBB\xBF");
-            fputcsv($output, ['Tanggal', 'Jenis', 'Kendala', 'Lokasi', 'Tingkat', 'Status', 'Nomor Tiket']);
+            fwrite($output, "sep=;\n");
+            fputcsv($output, ['No. Tiket', 'Tanggal', 'Jenis', 'Kendala', 'Lokasi', 'Tingkat', 'Status'], ';');
 
             foreach ($rows as $row) {
                 fputcsv($output, [
+                    $row['number'],
                     $row['date_label'],
                     $row['service_label'],
                     $row['issue'],
                     $row['location'],
                     $row['priority'],
                     $row['status_label'],
-                    $row['number'],
-                ]);
+                ], ';');
             }
 
             fclose($output);
