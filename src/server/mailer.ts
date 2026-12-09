@@ -1,7 +1,8 @@
-type Mail = {
+﻿type Mail = {
   to: string;
   subject: string;
   text: string;
+  html?: string;
 };
 
 const FROM = "EGZY Support Center <support@egzy.id>";
@@ -10,18 +11,18 @@ const FROM = "EGZY Support Center <support@egzy.id>";
  * Mode konsol saat pengembangan (tanpa RESEND_API_KEY),
  * Resend bila kuncinya tersedia.
  */
-export async function sendMail({ to, subject, text }: Mail): Promise<void> {
+export async function sendMail({ to, subject, text, html }: Mail): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
 
   if (!apiKey) {
     console.log(
       [
-        "──────── EMAIL (mode konsol) ────────",
+        "---------- EMAIL (mode konsol) ----------",
         `Kepada : ${to}`,
         `Subjek : ${subject}`,
         "",
         text,
-        "─────────────────────────────────────",
+        "------------------------------------------",
       ].join("\n"),
     );
     return;
@@ -33,7 +34,7 @@ export async function sendMail({ to, subject, text }: Mail): Promise<void> {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ from: FROM, to, subject, text }),
+    body: JSON.stringify({ from: FROM, to, subject, text, ...(html ? { html } : {}) }),
   });
 
   if (!response.ok) {

@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { randomUUID } from "node:crypto";
 
@@ -11,6 +11,10 @@ import {
 } from "@/lib/submitValidation";
 import { requireUser } from "@/server/auth";
 import { withTransaction } from "@/server/db";
+import { sendMail } from "@/server/mailer";
+import { buildTicketReceivedMail } from "@/server/emailTemplates";
+import { sendMail } from "@/server/mailer";
+import { buildTicketReceivedMail } from "@/server/emailTemplates";
 import {
   buildObjectKey,
   getStorage,
@@ -160,6 +164,25 @@ export async function createTicket(
       return ticket;
     });
 
+    if (data.requester_email) {
+      try {
+        const mail = buildTicketReceivedMail({
+          to: data.requester_email,
+          ticket_code: result.ticket_code,
+          requester_name: data.requester_name,
+          location: data.location,
+          service_category: data.service_category,
+          sub_category: data.sub_category,
+          priority: result.priority,
+          sla_due_at: result.sla_due_at,
+          subject: result.subject,
+        });
+        await sendMail(mail);
+      } catch (err) {
+        console.error("Gagal kirim email tiket diterima:", err);
+      }
+    }
+
     return {
       ok: true,
       data: {
@@ -178,3 +201,4 @@ export async function createTicket(
     return { ok: false, error: "Gagal mengirim tiket." };
   }
 }
+
