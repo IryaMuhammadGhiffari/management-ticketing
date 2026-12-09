@@ -25,6 +25,8 @@ export const auth = betterAuth({
     baseURL,
     "http://localhost:3000",
     "https://management-ticketing-gsd6.vercel.app",
+    "https://management-ticketing-gsd6-*.vercel.app",
+    "https://*.management-ticketing-gsd6.vercel.app",
   ],
   ...(process.env.BETTER_AUTH_SECRET
     ? { secret: process.env.BETTER_AUTH_SECRET }
