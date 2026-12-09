@@ -1,4 +1,4 @@
-import { formatDistanceStrict, formatDistanceToNow } from "date-fns";
+import { formatDistance, formatDistanceStrict } from "date-fns";
 import { id as localeId } from "date-fns/locale";
 
 function toDate(value: Date | string | number): Date {
@@ -13,7 +13,10 @@ export function formatRelative(
   if (value === null || value === undefined) return "";
   const date = toDate(value);
   if (Number.isNaN(date.getTime())) return "";
-  return formatDistanceToNow(date, { addSuffix: true, locale: localeId });
+  return formatDistance(date, now, {
+    addSuffix: true,
+    locale: localeId,
+  });
 }
 
 /** Jarak waktu tanpa akhiran, mis. "2 jam 5 menit". */

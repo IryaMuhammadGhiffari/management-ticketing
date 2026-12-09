@@ -1,4 +1,4 @@
-﻿-- =====================================================================
+-- =====================================================================
 -- EGZY Care: skema Postgres untuk Neon
 -- Simpan sebagai db/schema.sql. Jalankan di Neon SQL Editor atau lewat psql
 -- pada branch "dev" lebih dulu.
@@ -101,7 +101,7 @@ begin
 
   if new.subject is null or btrim(new.subject) = '' then
     new.subject := left(
-      coalesce(nullif(btrim(new.sub_category), '') || ' â€” ' || nullif(btrim(new.location), ''),
+      coalesce(nullif(btrim(new.sub_category), '') || ' — ' || nullif(btrim(new.location), ''),
                'Laporan kendala kiosk'), 140);
   else
     new.subject := left(new.subject, 140);

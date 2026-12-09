@@ -10,6 +10,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Berkas sisa proyek lama di akar folder, bukan bagian EGZY Care.
+    "**/*.js",
+    "**/*.php",
+    "storage/**",
   ]),
 ]);
 
