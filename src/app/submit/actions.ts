@@ -13,8 +13,6 @@ import { requireUser } from "@/server/auth";
 import { withTransaction } from "@/server/db";
 import { sendMail } from "@/server/mailer";
 import { buildTicketReceivedMail } from "@/server/emailTemplates";
-import { sendMail } from "@/server/mailer";
-import { buildTicketReceivedMail } from "@/server/emailTemplates";
 import {
   buildObjectKey,
   getStorage,
