@@ -5,7 +5,7 @@
   html?: string;
 };
 
-const FROM = "EGZY Support Center <support@egzy.id>";
+const FROM = process.env.RESEND_FROM || "EGZY Support Center <support@egzy.id>";
 
 /**
  * Mode konsol saat pengembangan (tanpa RESEND_API_KEY),
@@ -38,7 +38,8 @@ export async function sendMail({ to, subject, text, html }: Mail): Promise<void>
   });
 
   if (!response.ok) {
-    throw new Error(`Resend gagal: ${response.status}`);
+    const body = await response.text().catch(() => "");
+    throw new Error(`Resend gagal: ${response.status}${body ? ` - ${body}` : ""}`);
   }
 }
 
