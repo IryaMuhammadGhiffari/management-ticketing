@@ -10,11 +10,13 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:apply": "node --env-file=.env.local scripts/apply-schema.mjs"
+    "db:apply": "node --env-file=.env.local scripts/apply-schema.mjs",
+    "make-admin": "node --env-file=.env.local scripts/make-admin.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
     "@radix-ui/react-slot": "^1.5.3",
+    "better-auth": "^1.7.30",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
