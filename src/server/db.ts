@@ -3,11 +3,21 @@ import { Pool, type PoolClient } from "@neondatabase/serverless";
 const globalForDb = globalThis as unknown as { egzyPool?: Pool };
 
 function createPool(): Pool {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) {
-    throw new Error("DATABASE_URL belum diatur.");
-  }
+  const connectionString =
+    process.env.DATABASE_URL ??
+    // Placeholder agar modul bisa dimuat saat build; query tetap menolak.
+    "postgresql://egzy:egzy@127.0.0.1:5432/egzy_unconfigured";
   return new Pool({ connectionString });
+}
+
+export function hasDatabase(): boolean {
+  return Boolean(process.env.DATABASE_URL);
+}
+
+function assertDatabase() {
+  if (!hasDatabase()) {
+    throw new Error("DATABASE_URL belum diatur di .env.local.");
+  }
 }
 
 /** Pool dipakai bersama; jangan membuat pool baru per permintaan. */
@@ -23,6 +33,7 @@ export async function query<T extends Record<string, unknown>>(
   text: string,
   params: unknown[] = [],
 ): Promise<T[]> {
+  assertDatabase();
   const result = await getPool().query(text, params);
   return result.rows as T[];
 }
@@ -31,6 +42,7 @@ export async function query<T extends Record<string, unknown>>(
 export async function withTransaction<T>(
   fn: (client: PoolClient) => Promise<T>,
 ): Promise<T> {
+  assertDatabase();
   const client = await getPool().connect();
   try {
     await client.query("begin");
