@@ -9,7 +9,7 @@ import {
   validateAttachment,
   type CreateTicketInput,
 } from "@/lib/submitValidation";
-import { requireUser } from "@/server/auth";
+import { getSession } from "@/server/auth";
 import { withTransaction } from "@/server/db";
 import { sendMail } from "@/server/mailer";
 import { buildTicketReceivedMail } from "@/server/emailTemplates";
@@ -83,14 +83,15 @@ export async function createTicket(
     if (message) return { ok: false, error: message };
   }
 
-  const session = await requireUser();
-  const userId = session.user.id;
+  const session = await getSession();
+  const userId = session?.user?.id ?? null;
+  const storageOwner = userId ?? "anon";
   const ticketId = randomUUID();
   const storage = getStorage();
 
   const prepared = await Promise.all(
     data.attachments.map(async (file) => {
-      const fileKey = buildObjectKey(userId, ticketId, file.fileName);
+      const fileKey = buildObjectKey(storageOwner, ticketId, file.fileName);
       const stored = {
         fileKey,
         fileName: sanitizeFileName(file.fileName),
@@ -199,4 +200,3 @@ export async function createTicket(
     return { ok: false, error: "Gagal mengirim tiket." };
   }
 }
-

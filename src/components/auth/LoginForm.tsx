@@ -32,12 +32,7 @@ export function LoginForm({ next, emailHint }: { next?: string; emailHint?: stri
 
     if (signInError) {
             if (signInError.status === 403) {
-        // Kirim kode verifikasi agar user bisa lanjut tanpa daftar ulang.
-        await authClient.emailOtp.sendVerificationOtp({
-          email,
-          type: "email-verification",
-        }).catch(() => null);
-        router.push(`/register?email=${encodeURIComponent(email)}&verify=1`);
+        setError("Email belum diverifikasi. Cek email Anda untuk kode OTP, atau hubungi admin.");
         return;
       }
       setError(signInError.message || "Email atau kata sandi salah.");
@@ -95,5 +90,6 @@ export function LoginForm({ next, emailHint }: { next?: string; emailHint?: stri
     </form>
   );
 }
+
 
 

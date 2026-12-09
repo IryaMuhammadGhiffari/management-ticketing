@@ -1,5 +1,4 @@
-import { SubmitTicketForm } from "@/components/submit/SubmitTicketForm";
-import { requireUser } from "@/server/auth";
+﻿import { SubmitTicketForm } from "@/components/submit/SubmitTicketForm";
 import { listKioskOptions } from "@/server/kiosks";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +13,7 @@ export default async function SubmitPage({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
-  const [session, params] = await Promise.all([requireUser(), searchParams]);
+  const params = await searchParams;
   const kiosks = await listKioskOptions().catch(() => []);
 
   return (
@@ -25,15 +24,14 @@ export default async function SubmitPage({
           Laporkan kendala kiosk Anda
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Isi tiga langkah di bawah. Nama dan email sudah terisi dari akun Anda,
-          jadi Anda hanya perlu menambahkan detail kendala.
+          Isi tiga langkah di bawah. Lengkapi data kontak agar tim EGZY bisa menindaklanjuti laporan Anda.
         </p>
       </header>
 
       <div className="mt-8">
         <SubmitTicketForm
-          defaultName={session.user.name ?? ""}
-          defaultEmail={session.user.email ?? ""}
+          defaultName=""
+          defaultEmail=""
           defaultService={first(params.service)}
           kiosks={kiosks}
         />

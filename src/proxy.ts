@@ -1,12 +1,10 @@
-import { getSessionCookie } from "better-auth/cookies";
+﻿import { getSessionCookie } from "better-auth/cookies";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED = ["/", "/knowledge", "/submit", "/track", "/tickets", "/dashboard"];
+const PROTECTED = ["/dashboard"];
 
 function isProtected(pathname: string): boolean {
-  return PROTECTED.some((path) =>
-    path === "/" ? pathname === "/" : pathname.startsWith(path),
-  );
+  return PROTECTED.some((path) => pathname === path || pathname.startsWith(`${path}/`));
 }
 
 export default function proxy(request: NextRequest) {
@@ -22,12 +20,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/",
-    "/knowledge/:path*",
-    "/submit/:path*",
-    "/track/:path*",
-    "/tickets/:path*",
-    "/dashboard/:path*",
-  ],
+  matcher: ["/dashboard/:path*"],
 };

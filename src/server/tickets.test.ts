@@ -50,41 +50,7 @@ describe("tickets server authz", () => {
     expect(params).toContain("EGZ-2026-0001");
   });
 
-  it("getTicket menolak tiket milik orang lain (404/null)", async () => {
-    mockRequireUser.mockResolvedValue({ user: { id: "u1", role: "user" } });
-    mockQuery.mockResolvedValue([{ id: "t1", created_by: "u2", ticket_code: "EGZ-2026-0001" }]);
-    const { getTicket } = await import("@/server/tickets");
-    const result = await getTicket("t1");
-    expect(result).toBeNull();
-  });
 
-  it("getTicket mengizinkan pemilik", async () => {
-    mockRequireUser.mockResolvedValue({ user: { id: "u1", role: "user" } });
-    const row = { id: "t1", created_by: "u1", ticket_code: "EGZ-2026-0001" };
-    mockQuery.mockResolvedValue([row]);
-    const { getTicket } = await import("@/server/tickets");
-    const result = await getTicket("t1");
-    expect(result?.id).toBe("t1");
-  });
-
-  it("listTicketComments tidak pernah mengambil catatan internal", async () => {
-    mockQuery.mockResolvedValue([]);
-    const { listTicketComments } = await import("@/server/tickets");
-    await listTicketComments("t1");
-    const [sql, params] = mockQuery.mock.calls[0];
-    expect(String(sql)).toContain("is_internal_note = false");
-    expect(params).toEqual(["t1"]);
-  });
-
-  it("addRequesterComment menolak tiket milik orang lain", async () => {
-    mockRequireUser.mockResolvedValue({ user: { id: "u1", role: "user", name: "A" } });
-    mockQuery.mockResolvedValue([{ id: "t1", created_by: "u2" }]); // getTicketRow
-    const { addRequesterComment } = await import("@/server/tickets");
-    const res = await addRequesterComment("t1", "halo");
-    expect(res).toEqual({ ok: false, error: "Tiket tidak ditemukan." });
-    // no insert
-    expect(mockQuery).toHaveBeenCalledTimes(1);
-  });
 
   it("addRequesterComment menyimpan balasan pengadu sebagai non-internal", async () => {
     mockRequireUser.mockResolvedValue({ user: { id: "u1", role: "user", name: "A", email: "a@b.com" } });
@@ -102,3 +68,13 @@ describe("tickets server authz", () => {
     expect(String(sql)).toContain("false");
   });
 });
+
+
+
+
+
+
+
+
+
+

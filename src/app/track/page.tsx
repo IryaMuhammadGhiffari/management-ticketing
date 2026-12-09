@@ -1,11 +1,9 @@
 ﻿import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Search } from "lucide-react";
 
 import { PriorityBadge } from "@/components/PriorityBadge";
 import { StatusBadge } from "@/components/StatusBadge";
 import { formatRelative, slaState } from "@/lib/format";
-import { getSession } from "@/server/auth";
 import { listMyTickets } from "@/server/tickets";
 
 export const dynamic = "force-dynamic";
@@ -21,9 +19,6 @@ function progressIndex(status: string): number {
 }
 
 export default async function TrackPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const session = await getSession();
-  if (!session) redirect("/login");
-
   const params = await searchParams;
   const code = (first(params.code) ?? "").trim();
   const tickets = await listMyTickets(code || undefined);
@@ -104,7 +99,7 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
       </div>
 
       <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
-        Menampilkan tiket yang dapat Anda akses. Total alur status: Open &rarr; In Progress &rarr; Pending Vendor &rarr; Resolved &rarr; Closed.
+        Masukkan kode tiket atau email untuk melacak status. Total alur status: Open &rarr; In Progress &rarr; Pending Vendor &rarr; Resolved &rarr; Closed.
       </p>
     </div>
   );
@@ -119,11 +114,11 @@ function formatDateTime(value: string) {
 function EmptyState({ hasQuery }: { hasQuery: boolean }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-8 text-center">
-      <h2 className="font-display text-xl font-semibold">{hasQuery ? "Tiket tidak ditemukan" : "Belum ada tiket"}</h2>
+      <h2 className="font-display text-xl font-semibold">{hasQuery ? "Tiket tidak ditemukan" : "Lacak tiket Anda"}</h2>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
         {hasQuery
-          ? "Periksa kembali kode tiket atau email Anda. Pastikan Anda masuk dengan akun yang sama saat mengajukan tiket."
-          : "Anda belum pernah mengajukan tiket. Mulai dengan membuat laporan kendala baru."}
+          ? "Periksa kembali kode tiket atau email Anda."
+          : "Masukkan kode tiket (contoh: EGZ-2026-0001) atau email yang dipakai saat mengajukan laporan."}
       </p>
       {!hasQuery ? (
         <Link href="/submit" className="mt-5 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">

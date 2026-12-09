@@ -1,12 +1,11 @@
-﻿import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
 import { PriorityBadge } from "@/components/PriorityBadge";
 import { ReplyForm } from "@/components/ReplyForm";
 import { StatusBadge } from "@/components/StatusBadge";
 import { formatRelative, plainText, slaState } from "@/lib/format";
-import { getSession } from "@/server/auth";
 import { addRequesterComment, getTicket, listTicketAttachments, listTicketComments } from "@/server/tickets";
 
 export const dynamic = "force-dynamic";
@@ -26,9 +25,6 @@ function formatBytes(n: number | null) {
 }
 
 export default async function TicketDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const session = await getSession();
-  if (!session) redirect("/login");
-
   const { id } = await params;
   const ticket = await getTicket(id);
   if (!ticket) notFound();
