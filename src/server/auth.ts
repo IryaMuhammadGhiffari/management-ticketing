@@ -17,8 +17,15 @@ import { sendOtpMail } from "./mailer";
 
 const db = drizzle(getPool(), { schema });
 
+const baseURL = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
+
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
+  baseURL,
+  trustedOrigins: [
+    baseURL,
+    "http://localhost:3000",
+    "https://management-ticketing-gsd6.vercel.app",
+  ],
   ...(process.env.BETTER_AUTH_SECRET
     ? { secret: process.env.BETTER_AUTH_SECRET }
     : {}),
