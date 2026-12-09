@@ -1,16 +1,21 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 
-export function LoginForm({ next }: { next?: string }) {
+export function LoginForm({ next, emailHint }: { next?: string; emailHint?: string }) {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(emailHint ?? "");
+
+  useEffect(() => {
+    if (emailHint) setEmail(emailHint);
+  }, [emailHint]);
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -26,11 +31,16 @@ export function LoginForm({ next }: { next?: string }) {
     setPending(false);
 
     if (signInError) {
-      setError(
-        signInError.status === 403
-          ? "Email belum diverifikasi. Selesaikan verifikasi lebih dulu."
-          : signInError.message || "Gagal masuk. Periksa email dan kata sandi.",
-      );
+            if (signInError.status === 403) {
+        // Kirim kode verifikasi agar user bisa lanjut tanpa daftar ulang.
+        await authClient.emailOtp.sendVerificationOtp({
+          email,
+          type: "email-verification",
+        }).catch(() => null);
+        router.push(`/register?email=${encodeURIComponent(email)}&verify=1`);
+        return;
+      }
+      setError(signInError.message || "Email atau kata sandi salah.");
       return;
     }
     router.push(next && next.startsWith("/") ? next : "/");
@@ -71,7 +81,7 @@ export function LoginForm({ next }: { next?: string }) {
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
       <Button type="submit" disabled={pending} className="w-full rounded-full">
-        {pending ? "Memeriksa…" : "Masuk"}
+        {pending ? "Memeriksaâ€¦" : "Masuk"}
       </Button>
 
       <div className="flex items-center justify-between text-sm text-muted-foreground">
@@ -85,3 +95,5 @@ export function LoginForm({ next }: { next?: string }) {
     </form>
   );
 }
+
+

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -21,11 +21,11 @@ const registerSchema = z
     path: ["confirm"],
   });
 
-export function RegisterForm() {
+export function RegisterForm({ initialEmail, initialStep }: { initialEmail?: string; initialStep?: 1 | 2 }) {
   const router = useRouter();
-  const [step, setStep] = useState<1 | 2>(1);
+  const [step, setStep] = useState<1 | 2>(initialStep ?? 1);
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail ?? "");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [otp, setOtp] = useState("");
@@ -33,13 +33,19 @@ export function RegisterForm() {
   const [notice, setNotice] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
-  async function onRegister(event: React.FormEvent) {
+    async function onRegister(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
     setNotice(null);
     const parsed = registerSchema.safeParse({ name, email, password, confirm });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Periksa data Anda.");
+      const issue = parsed.error.issues[0];
+      const msg = issue?.message ?? "Periksa data Anda.";
+      if (issue?.path?.[0] === "confirm") {
+        setError("Konfirmasi kata sandi tidak sama. Ketik ulang kata sandi yang sama persis.");
+      } else {
+        setError(msg);
+      }
       return;
     }
 
@@ -51,7 +57,12 @@ export function RegisterForm() {
     });
     if (signUpError) {
       setPending(false);
-      setError(signUpError.message || "Gagal mendaftar.");
+      const msg = signUpError.message || "Gagal mendaftar.";
+      if (msg.toLowerCase().includes("already exists") || msg.toLowerCase().includes("already use")) {
+        setError("Email ini sudah terdaftar. Silakan masuk, atau gunakan 'Lupa kata sandi'.");
+      } else {
+        setError(msg);
+      }
       return;
     }
 
@@ -61,7 +72,10 @@ export function RegisterForm() {
     });
     setPending(false);
     if (otpError) {
-      setError(otpError.message || "Gagal mengirim kode verifikasi.");
+      // Akun mungkin sudah terbuat; arahkan user tetap bisa verifikasi/login.
+      setEmail(parsed.data.email);
+      setStep(2);
+      setNotice("Akun dibuat. Jika kode belum masuk, tekan 'Kirim ulang kode' atau hubungi admin.");
       return;
     }
     setEmail(parsed.data.email);
@@ -139,7 +153,7 @@ export function RegisterForm() {
         {notice ? <p className="text-sm text-accent-foreground">{notice}</p> : null}
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
         <Button type="submit" disabled={pending} className="w-full rounded-full">
-          {pending ? "Memverifikasi…" : "Verifikasi"}
+          {pending ? "Memverifikasiâ€¦" : "Verifikasi"}
         </Button>
         <div className="flex items-center justify-between text-sm text-muted-foreground">
           <button
@@ -219,7 +233,7 @@ export function RegisterForm() {
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
       <Button type="submit" disabled={pending} className="w-full rounded-full">
-        {pending ? "Mendaftar…" : "Daftar"}
+        {pending ? "Mendaftarâ€¦" : "Daftar"}
       </Button>
       <p className="text-sm text-muted-foreground">
         Sudah punya akun?{" "}
@@ -230,3 +244,6 @@ export function RegisterForm() {
     </form>
   );
 }
+
+
+
