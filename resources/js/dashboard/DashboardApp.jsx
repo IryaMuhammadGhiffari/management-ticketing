@@ -502,8 +502,8 @@ export default function DashboardApp({ initial }) {
             {data.logoutUrl ? (
               <form method="POST" action={data.logoutUrl} style={{margin:0}}>
                 <input type="hidden" name="_token" value={data.csrf} />
-                <button type="submit" className="egzy-iconbtn" title="Keluar" aria-label="Keluar">
-                  <LogOut size={16} />
+                <button type="submit" className="egzy-iconbtn" title="Keluar" aria-label="Keluar" style={{width:'auto',padding:'0 12px',fontSize:13,fontWeight:600}}>
+                  Keluar
                 </button>
               </form>
             ) : null}
