@@ -294,7 +294,7 @@ function TicketTable({ tickets, onOpen, exportQuery }) {
           </tr></thead>
           <tbody>
             {tickets.length===0 ? (
-              <tr><td colSpan="7" className="egzy-empty"><strong>Belum ada tiket pada periode ini.</strong> Coba ubah bulan atau filter, atau buat tiket baru lewat tombol di atas.</td></tr>
+              <tr><td colSpan="7" className="egzy-empty"><strong>Belum ada tiket pada periode ini.</strong> Coba ubah bulan atau filter.</td></tr>
             ) : tickets.map(t => (
               <tr key={t.id} data-ticket-id={t.id} tabIndex={0} role="button" aria-label={'Buka detail '+t.number+' - '+t.issue}
                 onClick={()=>onOpen(t)} onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onOpen(t); } }}>
@@ -499,9 +499,7 @@ export default function DashboardApp({ initial }) {
             <IconBtn onClick={toggle} label={theme==='dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}>
               {theme==='dark' ? <Sun size={16} /> : <Moon size={16} />}
             </IconBtn>
-            <a className="egzy-btn egzy-btn--primary" href="https://egzy-care-hub.base44.app/" target="_blank" rel="noopener noreferrer">
-              <Plus size={16} /> Buat Tiket
-            </a>
+
           </div>
         </div>
       </header>
