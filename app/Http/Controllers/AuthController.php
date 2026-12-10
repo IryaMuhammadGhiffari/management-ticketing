@@ -32,9 +32,21 @@ class AuthController extends Controller
         }
 
         $user = $request->user();
-        $allowed = method_exists($user, 'hasAnyRole')
-            ? $user->hasAnyRole(['admin', 'super_admin', 'helpdesk', 'director'])
-            : true;
+        $allowed = false;
+        if (method_exists($user, 'hasAnyRole')) {
+            $allowed = $user->hasAnyRole(['admin', 'super_admin', 'helpdesk', 'director']);
+        }
+        if (! $allowed && $user) {
+            $allowed = \Illuminate\Support\Facades\DB::table('model_has_roles')
+                ->join('roles', 'roles.id', '=', 'model_has_roles.role_id')
+                ->where('model_has_roles.model_id', $user->getKey())
+                ->where('model_has_roles.model_type', get_class($user))
+                ->whereIn('roles.name', ['admin', 'super_admin', 'helpdesk', 'director'])
+                ->exists();
+        }
+        if (! $user) {
+            $allowed = false;
+        }
 
         if (! $allowed) {
             Auth::logout();

@@ -24,7 +24,19 @@ class DashboardController extends Controller
     private function ensureAdmin(Request $request): void
     {
         $u = $request->user();
-        if (! $u || ! method_exists($u, 'hasAnyRole') || ! $u->hasAnyRole(['admin', 'super_admin', 'helpdesk', 'director'])) {
+        $allowed = false;
+        if ($u && method_exists($u, 'hasAnyRole')) {
+            $allowed = $u->hasAnyRole(['admin', 'super_admin', 'helpdesk', 'director']);
+        }
+        if (! $allowed && $u) {
+            $allowed = \Illuminate\Support\Facades\DB::table('model_has_roles')
+                ->join('roles', 'roles.id', '=', 'model_has_roles.role_id')
+                ->where('model_has_roles.model_id', $u->getKey())
+                ->where('model_has_roles.model_type', get_class($u))
+                ->whereIn('roles.name', ['admin', 'super_admin', 'helpdesk', 'director'])
+                ->exists();
+        }
+        if (! $allowed) {
             abort(403, 'Akses khusus admin/internal.');
         }
     }
