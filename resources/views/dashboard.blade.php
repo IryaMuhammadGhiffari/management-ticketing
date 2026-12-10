@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0A0A0A">
-    <title>Support Center — EGZY</title>
+    <title>Support Center â€” EGZY</title>
     <script>
         (function () {
             var t = localStorage.getItem('egzy-theme');
