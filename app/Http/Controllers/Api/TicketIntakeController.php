@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 namespace App\Http\Controllers\Api;
 
@@ -26,7 +26,7 @@ class TicketIntakeController extends Controller
 
         $data = $request->validate([
             'external_id' => ['nullable', 'string', 'max:100'],
-            'serial_number' => ['required', 'string', 'max:100'],
+            'serial_number' => ['nullable', 'string', 'max:100'],
             'jenis_layanan' => ['nullable', 'string', 'max:100'],
             'kendala' => ['required', 'string', 'max:255'],
             'deskripsi' => ['required', 'string', 'max:5000'],
@@ -54,14 +54,18 @@ class TicketIntakeController extends Controller
             }
         }
 
-        $unit = Unit::query()
-            ->where('serial_number', $data['serial_number'])
-            ->first();
-
+        $serial = trim((string) ($data['serial_number'] ?? ''));
+        $unit = null;
+        if ($serial !== '') {
+            $unit = Unit::query()->where('serial_number', $serial)->first();
+        }
+        if (! $unit) {
+            $unit = Unit::query()->where('serial_number', 'WEB-INTAKE')->first();
+        }
         if (! $unit) {
             return response()->json([
-                'message' => 'Serial kiosk tidak ditemukan.',
-                'errors' => ['serial_number' => ['Serial kiosk tidak ditemukan.']],
+                'message' => 'Unit intake fallback (WEB-INTAKE) tidak ditemukan.',
+                'errors' => ['serial_number' => ['Serial kiosk tidak ditemukan dan fallback WEB-INTAKE belum disiapkan.']],
             ], 422);
         }
 
@@ -154,3 +158,4 @@ class TicketIntakeController extends Controller
         return $prefix.str_pad((string) $sequence, 4, '0', STR_PAD_LEFT);
     }
 }
+
