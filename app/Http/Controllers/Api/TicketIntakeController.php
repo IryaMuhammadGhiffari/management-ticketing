@@ -72,33 +72,29 @@ class TicketIntakeController extends Controller
         $category = $this->resolveCategory($data['jenis_layanan'] ?? null, $data['kendala']);
         $priority = $this->mapPriority($data['prioritas'] ?? null);
 
-        $ticket = DB::transaction(function () use ($data, $unit, $category, $priority) {
-            $ticket = new Ticket;
-            $ticket->nomor_tiket = $this->generateNomorTiket();
-            $ticket->external_id = $data['external_id'] ?? null;
-            $ticket->unit_id = $unit->id;
-            $ticket->kategori_id = $category?->id;
-            $ticket->deskripsi = $data['deskripsi'];
-            $ticket->waktu_laporan = $data['waktu_laporan'] ?? now();
-            $ticket->waktu_input = now();
-            $ticket->pelapor_nama = $data['pelapor_nama'];
-            $ticket->pelapor_kontak = $data['pelapor_kontak'] ?? null;
-            $ticket->pelapor_email = $data['pelapor_email'] ?? null;
-            $ticket->foto_url = $data['foto_url'] ?? null;
-            $ticket->lat = isset($data['lat']) ? (float) $data['lat'] : null;
-            $ticket->lng = isset($data['lng']) ? (float) $data['lng'] : null;
-            $ticket->akurasi_m = isset($data['akurasi_m']) ? (float) $data['akurasi_m'] : null;
-            $ticket->jalur = 'lengkap';
-            $ticket->sumber = 'web_intake';
-            $ticket->prioritas = $priority;
-            $ticket->status = TicketStatus::New;
-            $ticket->dalam_masa_layanan = true;
-            $ticket->dihitung_sla = true;
-            $ticket->jumlah_reopen = 0;
-            $ticket->save();
-
-            return $ticket;
-        });
+        $ticket = new Ticket;
+        $ticket->nomor_tiket = $this->generateNomorTiket();
+        $ticket->external_id = $data['external_id'] ?? null;
+        $ticket->unit_id = $unit->id;
+        $ticket->kategori_id = $category?->id;
+        $ticket->deskripsi = $data['deskripsi'];
+        $ticket->waktu_laporan = $data['waktu_laporan'] ?? now();
+        $ticket->waktu_input = now();
+        $ticket->pelapor_nama = $data['pelapor_nama'];
+        $ticket->pelapor_kontak = $data['pelapor_kontak'] ?? null;
+        $ticket->pelapor_email = $data['pelapor_email'] ?? null;
+        $ticket->foto_url = $data['foto_url'] ?? null;
+        $ticket->lat = isset($data['lat']) ? (float) $data['lat'] : null;
+        $ticket->lng = isset($data['lng']) ? (float) $data['lng'] : null;
+        $ticket->akurasi_m = isset($data['akurasi_m']) ? (float) $data['akurasi_m'] : null;
+        $ticket->jalur = 'lengkap';
+        $ticket->sumber = 'web_intake';
+        $ticket->prioritas = $priority;
+        $ticket->status = TicketStatus::New;
+        $ticket->dalam_masa_layanan = true;
+        $ticket->dihitung_sla = true;
+        $ticket->jumlah_reopen = 0;
+        $ticket->save();
 
         return response()->json([
             'ok' => true,
