@@ -2,7 +2,7 @@
 
 import { randomUUID } from "node:crypto";
 
-import { SUB_CATEGORIES, type ServiceCategory } from "@/lib/ticketConfig";
+import { SUB_CATEGORIES, findService, type ServiceCategory } from "@/lib/ticketConfig";
 import {
   createTicketSchema,
   findForbiddenTicketFields,
@@ -13,6 +13,7 @@ import { getSession } from "@/server/auth";
 import { withTransaction } from "@/server/db";
 import { sendMail } from "@/server/mailer";
 import { buildTicketReceivedMail } from "@/server/emailTemplates";
+import { bridgeTicketToInternal } from "@/server/internalBridge";
 import {
   buildObjectKey,
   getStorage,
@@ -182,6 +183,29 @@ export async function createTicket(
       }
     }
 
+    try {
+      const svc = findService(data.service_category);
+      await bridgeTicketToInternal({
+        ticketCode: result.ticket_code,
+        requesterName: data.requester_name,
+        requesterEmail: data.requester_email || undefined,
+        requesterPhone: data.requester_phone,
+        location: data.location,
+        kioskId: data.kiosk_id || undefined,
+        serviceCategory: data.service_category,
+        serviceCategoryShort: svc?.short ?? data.service_category,
+        subCategory: data.sub_category,
+        description: data.description,
+        supportingLink: undefined,
+        priority: result.priority,
+        lat: typeof data.lat === "number" ? data.lat : undefined,
+        lng: typeof data.lng === "number" ? data.lng : undefined,
+        akurasiM: typeof data.akurasi_m === "number" ? data.akurasi_m : undefined,
+      });
+    } catch (err) {
+      console.error("Gagal sinkron tiket ke web internal:", err);
+    }
+
     return {
       ok: true,
       data: {
@@ -200,3 +224,5 @@ export async function createTicket(
     return { ok: false, error: "Gagal mengirim tiket." };
   }
 }
+
+

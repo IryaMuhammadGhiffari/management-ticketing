@@ -101,3 +101,4 @@ Script ini mengubah `role` user menjadi `admin`.
 - Jangan pernah menaruh `DATABASE_URL`, `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, atau key R2 di kode/client bundle.
 - Semua query data tiket berjalan lewat server (`src/server/*`) dengan guard `requireUser()` / `requireAdmin()`.
 - Jika connection string sempat terekspos, rotasi password DB di Neon lalu update env.
+
