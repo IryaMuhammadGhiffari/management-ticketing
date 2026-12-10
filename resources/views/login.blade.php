@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login Admin — EGZY Ticketing</title>
+    <title>Login Admin â€” EGZY Ticketing</title>
     <style>
         :root { --bg:#0a0a0a; --card:#121212; --border:#232323; --text:#f5f5f5; --muted:#9e9e9e; --green:#2ef08a; --green-dark:#0d0d0d; --danger:#ef4444; --soft:#161616; }
         * { box-sizing:border-box; }
@@ -11,7 +11,7 @@
         .card { width:100%; max-width:460px; background:var(--card); border:1px solid var(--border); border-radius:24px; padding:32px; box-shadow:0 20px 60px rgba(0,0,0,.35); }
         .brand { display:flex; align-items:center; gap:10px; margin-bottom:24px; }
         .brand img { height:40px; width:auto; display:block; object-fit:contain; }
-        .brand .dot { color:var(--green); font-size:10px; line-height:1; }
+        .brand .dot { color:var(--green); font-size:8px; line-height:1; }
         .brand small { color:var(--muted); font-size:10px; letter-spacing:.18em; font-family:ui-monospace,SFMono-Regular,monospace; }
         .eyebrow { font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:#8a8a8a; font-family:ui-monospace,SFMono-Regular,monospace; margin:0 0 10px; }
         h1 { margin:0 0 8px; font-size:30px; line-height:1.15; }
@@ -35,7 +35,7 @@
     <main class="card">
         <div class="brand" aria-label="EGZY Management Ticketing">
             <img src="{{ asset('images/logo-egzy.png') }}" alt="EGZY">
-            <span class="dot" aria-hidden="true">●</span>
+            <span class="dot" aria-hidden="true">â—</span>
             <small>MANAGEMENT TICKETING</small>
         </div>
 
@@ -48,7 +48,7 @@
             <ul>
                 <li>Masuk untuk melihat, memproses, dan memperbarui status tiket.</li>
                 <li>Gunakan akun admin/internal yang sudah terdaftar.</li>
-                <li>Pengadu publik tidak perlu login — pengajuan tiket dilakukan lewat EGZY Care.</li>
+                <li>Pengadu publik tidak perlu login â€” pengajuan tiket dilakukan lewat EGZY Care.</li>
             </ul>
         </div>
 
