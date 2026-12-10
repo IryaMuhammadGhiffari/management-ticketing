@@ -21,8 +21,17 @@ class DashboardController extends Controller
 {
     public function __construct(private readonly TicketAnalytics $analytics) {}
 
+    private function ensureAdmin(Request $request): void
+    {
+        $u = $request->user();
+        if (! $u || ! method_exists($u, 'hasAnyRole') || ! $u->hasAnyRole(['admin', 'super_admin', 'helpdesk', 'director'])) {
+            abort(403, 'Akses khusus admin/internal.');
+        }
+    }
+
     public function index(Request $request): View
     {
+        $this->ensureAdmin($request);
         $filters = $this->filters($request);
         $tickets = $this->filteredQuery($filters)
             ->orderByDesc('waktu_laporan')
@@ -63,6 +72,7 @@ class DashboardController extends Controller
 
     public function export(Request $request): StreamedResponse
     {
+        $this->ensureAdmin($request);
         $filters = $this->filters($request);
         $rows = $this->filteredQuery($filters)
             ->orderByDesc('waktu_laporan')
@@ -125,6 +135,7 @@ class DashboardController extends Controller
 
     public function updateStatus(Request $request, Ticket $ticket): RedirectResponse
     {
+        $this->ensureAdmin($request);
         $validated = $request->validate([
             'dashboard_status' => ['required', Rule::enum(DashboardStatus::class)],
             'catatan' => ['nullable', 'string', 'max:5000'],

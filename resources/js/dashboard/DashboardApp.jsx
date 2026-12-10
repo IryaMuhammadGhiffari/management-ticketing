@@ -499,7 +499,14 @@ export default function DashboardApp({ initial }) {
             <IconBtn onClick={toggle} label={theme==='dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}>
               {theme==='dark' ? <Sun size={16} /> : <Moon size={16} />}
             </IconBtn>
-
+            {data.logoutUrl ? (
+              <form method="POST" action={data.logoutUrl} style={{margin:0}}>
+                <input type="hidden" name="_token" value={data.csrf} />
+                <button type="submit" className="egzy-iconbtn" title="Keluar" aria-label="Keluar">
+                  <LogOut size={16} />
+                </button>
+              </form>
+            ) : null}
           </div>
         </div>
       </header>
