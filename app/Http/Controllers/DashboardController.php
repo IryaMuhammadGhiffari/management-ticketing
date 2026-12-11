@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Http;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -145,6 +146,42 @@ class DashboardController extends Controller
         }, $fileName, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
+
+    public function egzyComments(Request $request, Ticket $ticket)
+    {
+        $this->ensureAdmin($request);
+        $code = $ticket->external_id;
+        if (!$code) return response()->json(['comments' => []]);
+        $base = rtrim((string) env('EGZY_CARE_URL', 'https://egzy-care.vercel.app'), '/');
+        $token = (string) env('EGZY_INTAKE_TOKEN', '');
+        try {
+            $res = Http::timeout(10)->withHeaders(['X-EGZY-INTAKE-TOKEN' => $token])->get($base . '/api/internal/tickets/' . urlencode($code) . '/comments');
+            if (!$res->ok()) return response()->json(['comments' => [], 'error' => 'Gagal memuat komentar EGZY.']);
+            return response()->json($res->json());
+        } catch (\Throwable $e) {
+            return response()->json(['comments' => [], 'error' => 'Gagal memuat komentar EGZY.']);
+        }
+    }
+
+    public function postEgzyComment(Request $request, Ticket $ticket)
+    {
+        $this->ensureAdmin($request);
+        $code = $ticket->external_id;
+        if (!$code) return response()->json(['ok' => false, 'error' => 'Bukan tiket EGZY.'], 400);
+        $data = $request->validate(['message' => ['required','string','max:2000']]);
+        $base = rtrim((string) env('EGZY_CARE_URL', 'https://egzy-care.vercel.app'), '/');
+        $token = (string) env('EGZY_INTAKE_TOKEN', '');
+        try {
+            $res = Http::timeout(10)->withHeaders(['X-EGZY-INTAKE-TOKEN' => $token])->post($base . '/api/internal/tickets/' . urlencode($code) . '/comments', [
+                'message' => $data['message'],
+                'user_name' => $request->user()?->name ?? 'Admin EGZY',
+            ]);
+            if (!$res->ok()) return response()->json(['ok' => false, 'error' => 'Gagal mengirim komentar.'], 400);
+            return response()->json($res->json());
+        } catch (\Throwable $e) {
+            return response()->json(['ok' => false, 'error' => 'Gagal mengirim komentar.'], 500);
+        }
+    }
     public function updateStatus(Request $request, Ticket $ticket): RedirectResponse
     {
         $this->ensureAdmin($request);
@@ -316,6 +353,7 @@ class DashboardController extends Controller
             'lat' => $ticket->lat !== null ? (float) $ticket->lat : null,
             'lng' => $ticket->lng !== null ? (float) $ticket->lng : null,
             'akurasi_m' => $ticket->akurasi_m !== null ? (float) $ticket->akurasi_m : null,
+            'external_id' => $ticket->external_id,
         ];
     }
 

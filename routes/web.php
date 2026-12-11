@@ -12,4 +12,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/export', [DashboardController::class, 'export'])->name('dashboard.export');
     Route::post('/tickets/{ticket}/status', [DashboardController::class, 'updateStatus'])->name('dashboard.tickets.status');
+    Route::get('/tickets/{ticket}/egzy-comments', [DashboardController::class, 'egzyComments'])->name('dashboard.tickets.egzy-comments');
+    Route::post('/tickets/{ticket}/egzy-comments', [DashboardController::class, 'postEgzyComment'])->name('dashboard.tickets.egzy-comments.post');
 });

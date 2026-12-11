@@ -319,9 +319,56 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
   const [notes, setNotes] = useState(ticket?.notes || '');
   const [fileKey, setFileKey] = useState(0);
   const [fileError, setFileError] = useState('');
+  const [comments, setComments] = useState([]);
+  const [commentsLoading, setCommentsLoading] = useState(false);
+  const [commentText, setCommentText] = useState('');
+  const [commentSending, setCommentSending] = useState(false);
+  const [commentError, setCommentError] = useState('');
   useEffect(() => {
-    if (ticket) { setStatus(ticket.status || 'baru'); setPic(ticket.repair_pic || ''); setNotes(ticket.notes || ''); setFileError(''); setFileKey(k=>k+1); }
+    if (ticket) { setStatus(ticket.status || 'baru'); setPic(ticket.repair_pic || ''); setNotes(ticket.notes || ''); setFileError(''); setFileKey(k=>k+1); setCommentText(''); setCommentError(''); }
   }, [ticket]);
+  useEffect(() => {
+    let alive = true;
+    async function load() {
+      if (!open || !ticket?.id || !ticket?.external_id) { setComments([]); return; }
+      setCommentsLoading(true);
+      setCommentError('');
+      try {
+        const res = await fetch('/tickets/' + encodeURIComponent(ticket.id) + '/egzy-comments', { headers: { 'Accept': 'application/json' } });
+        const json = await res.json();
+        if (alive) setComments(Array.isArray(json.comments) ? json.comments : []);
+      } catch (e) {
+        if (alive) setCommentError('Gagal memuat komentar.');
+      } finally {
+        if (alive) setCommentsLoading(false);
+      }
+    }
+    load();
+    return () => { alive = false; };
+  }, [open, ticket?.id, ticket?.external_id]);
+
+  async function sendComment(e) {
+    e.preventDefault();
+    const message = commentText.trim();
+    if (!message || !ticket?.id) return;
+    setCommentSending(true);
+    setCommentError('');
+    try {
+      const res = await fetch('/tickets/' + encodeURIComponent(ticket.id) + '/egzy-comments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+        body: JSON.stringify({ message }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.ok) throw new Error(json.error || 'Gagal mengirim komentar.');
+      if (json.comment) setComments((prev) => [...prev, json.comment]);
+      setCommentText('');
+    } catch (err) {
+      setCommentError(err.message || 'Gagal mengirim komentar.');
+    } finally {
+      setCommentSending(false);
+    }
+  }
   if (!ticket) return null;
   const action = (updateUrlTemplate || '').replace('__ID__', encodeURIComponent(ticket.id));
   const hasRepairPic = !!(ticket.repair_pic && String(ticket.repair_pic).trim());
@@ -356,6 +403,7 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
               <div className="egzy-detail-list">
                 <div className="egzy-detail-row"><span>Lokasi</span><strong>{ticket.location || '—'}</strong></div>
                 <div className="egzy-detail-row"><span>Unit</span><strong>{ticket.unit || '—'}</strong></div>
+                {ticket.external_id ? <div className="egzy-detail-row"><span>Kode EGZY</span><strong>{ticket.external_id}</strong></div> : null}
                 <div className="egzy-detail-row"><span>Dilaporkan</span><strong>{ticket.date_label || '—'}</strong></div>
                 <div className="egzy-detail-row"><span>Pelapor</span><strong>{ticket.reporter || '—'}</strong></div>
                 <div className="egzy-detail-row"><span>Kontak</span><strong>{ticket.contact ? <a href={'tel:'+ticket.contact} className="egzy-link">{ticket.contact}</a> : '—'}</strong></div>
@@ -375,6 +423,30 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
                   {hasRepairPic ? <div className="egzy-detail-row"><span>PIC perbaikan</span><strong>{ticket.repair_pic}</strong></div> : null}
                   {hasRepairPhoto ? <div className="egzy-detail-row egzy-detail-row--stack"><span>Foto bukti</span><div className="egzy-repair-thumb"><img src={ticket.repair_photo} alt="Foto bukti perbaikan" /></div></div> : null}
                 </div>
+              </section>
+            ) : null}
+
+            {ticket.external_id ? (
+              <section className="egzy-detail-card">
+                <p className="egzy-label">Riwayat komunikasi (EGZY Care)</p>
+                {commentsLoading ? <p className="egzy-help">Memuat komentar...</p> : null}
+                {commentError ? <p className="egzy-help" role="alert" style={{color:'#f87171'}}>{commentError}</p> : null}
+                {!commentsLoading && comments.length === 0 ? <p className="egzy-help">Belum ada percakapan.</p> : null}
+                <div style={{display:'flex',flexDirection:'column',gap:10,marginTop:8}}>
+                  {comments.map((c) => (
+                    <div key={c.id} style={{padding:'10px 12px',border:'1px solid var(--border,#2a2a2a)',borderRadius:12,background:'var(--bg-soft,rgba(255,255,255,0.03))'}}>
+                      <div style={{display:'flex',justifyContent:'space-between',gap:8,marginBottom:4,flexWrap:'wrap'}}>
+                        <strong style={{fontSize:13}}>{c.user_name || 'Pengguna'} <span style={{opacity:.65,fontWeight:500}}>({c.user_role === 'admin' ? 'Admin' : 'Pengadu'})</span></strong>
+                        <span style={{fontSize:12,opacity:.65}}>{c.created_at ? new Date(c.created_at).toLocaleString('id-ID') : ''}</span>
+                      </div>
+                      <p style={{margin:0,fontSize:14,lineHeight:1.6,whiteSpace:'pre-wrap'}}>{c.message}</p>
+                    </div>
+                  ))}
+                </div>
+                <form onSubmit={sendComment} style={{marginTop:12,display:'grid',gap:8}}>
+                  <textarea value={commentText} onChange={(e)=>setCommentText(e.target.value)} placeholder="Tulis balasan untuk pengadu..." maxLength={2000} rows={3} style={{width:'100%',borderRadius:12,border:'1px solid var(--border,#333)',background:'transparent',color:'inherit',padding:'10px 12px',font:'inherit'}} />
+                  <button className="egzy-btn egzy-btn--primary" type="submit" disabled={commentSending || !commentText.trim()}>{commentSending ? 'Mengirim...' : 'Kirim balasan'}</button>
+                </form>
               </section>
             ) : null}
 
