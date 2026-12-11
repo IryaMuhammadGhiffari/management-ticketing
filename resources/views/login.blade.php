@@ -48,7 +48,7 @@
             <ul>
                 <li>Masuk untuk melihat, memproses, dan memperbarui status tiket.</li>
                 <li>Gunakan akun admin/internal yang sudah terdaftar.</li>
-                <li>Pengadu publik tidak perlu login â€” pengajuan tiket dilakukan lewat EGZY Care.</li>
+                <li>Pengadu publik tidak perlu login — pengajuan tiket dilakukan lewat EGZY Care.</li>
             </ul>
         </div>
 
@@ -75,4 +75,5 @@
     </main>
 </body>
 </html>
+
 
