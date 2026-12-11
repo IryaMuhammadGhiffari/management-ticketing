@@ -409,6 +409,7 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
                 <div className="egzy-detail-row"><span>Pelapor</span><strong>{ticket.reporter || '—'}</strong></div>
                 <div className="egzy-detail-row"><span>Kontak</span><strong>{ticket.contact ? <a href={'tel:'+ticket.contact} className="egzy-link">{ticket.contact}</a> : '—'}</strong></div>
                 <div className="egzy-detail-row"><span>Email</span><strong>{ticket.reporter_email ? <a href={'mailto:'+ticket.reporter_email} className="egzy-link">{ticket.reporter_email}</a> : '—'}</strong></div>
+                {(ticket.lat != null && ticket.lng != null) ? <div className="egzy-detail-row"><span>Titik lokasi</span><strong><a href={'https://www.google.com/maps?q=' + ticket.lat + ',' + ticket.lng} target="_blank" rel="noreferrer" className="egzy-link">{Number(ticket.lat).toFixed(5)}, {Number(ticket.lng).toFixed(5)}</a>{ticket.akurasi_m ? <span style={{opacity:.7}}> (±{Math.round(ticket.akurasi_m)} m)</span> : null}</strong></div> : null}
               </div>
             </section>
 
