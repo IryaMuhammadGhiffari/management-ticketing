@@ -35,7 +35,7 @@
     <main class="card">
         <div class="brand" aria-label="EGZY Management Ticketing">
             <img src="{{ asset('images/logo-egzy.png') }}" alt="EGZY">
-            <span class="dot" aria-hidden="true">â—</span>
+            <span class="dot" aria-hidden="true">●</span>
             <small>MANAGEMENT TICKETING</small>
         </div>
 
