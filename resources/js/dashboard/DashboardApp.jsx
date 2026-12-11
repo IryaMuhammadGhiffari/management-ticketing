@@ -320,6 +320,7 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
   const [fileKey, setFileKey] = useState(0);
   const [fileError, setFileError] = useState('');
   const [comments, setComments] = useState([]);
+  const [attachments, setAttachments] = useState([]);
   const [commentsLoading, setCommentsLoading] = useState(false);
   const [commentText, setCommentText] = useState('');
   const [commentSending, setCommentSending] = useState(false);
@@ -330,13 +331,13 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
   useEffect(() => {
     let alive = true;
     async function load() {
-      if (!open || !ticket?.id || !ticket?.external_id) { setComments([]); return; }
+      if (!open || !ticket?.id || !ticket?.external_id) { setComments([]); setAttachments([]); return; }
       setCommentsLoading(true);
       setCommentError('');
       try {
         const res = await fetch('/tickets/' + encodeURIComponent(ticket.id) + '/egzy-comments', { headers: { 'Accept': 'application/json' } });
         const json = await res.json();
-        if (alive) setComments(Array.isArray(json.comments) ? json.comments : []);
+        if (alive) { setComments(Array.isArray(json.comments) ? json.comments : []); setAttachments(Array.isArray(json.attachments) ? json.attachments : []); }
       } catch (e) {
         if (alive) setCommentError('Gagal memuat komentar.');
       } finally {
@@ -415,6 +416,25 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
               <p className="egzy-label">Deskripsi kendala</p>
               <p className="egzy-detail-text">{ticket.description || 'Tidak ada deskripsi.'}</p>
             </section>
+
+            {ticket.external_id ? (
+              <section className="egzy-detail-card">
+                <p className="egzy-label">Lampiran pengadu (EGZY Care)</p>
+                {commentsLoading ? <p className="egzy-help">Memuat lampiran...</p> : null}
+                {!commentsLoading && attachments.length === 0 ? <p className="egzy-help">Tidak ada lampiran.</p> : null}
+                <div style={{display:'flex',flexDirection:'column',gap:8,marginTop:8}}>
+                  {attachments.map((a) => (
+                    <a key={a.id} href={a.url} target="_blank" rel="noreferrer" style={{display:'flex',justifyContent:'space-between',gap:10,padding:'10px 12px',border:'1px solid var(--border,#2a2a2a)',borderRadius:12,textDecoration:'none',color:'inherit'}}>
+                      <div>
+                        <div style={{fontSize:14,fontWeight:600}}>{a.file_name || 'Lampiran'}</div>
+                        <div style={{fontSize:12,opacity:.7}}>{a.file_type || 'file'}{a.file_size ? ' · ' + (a.file_size/1024).toFixed(1) + ' KB' : ''}</div>
+                      </div>
+                      <span style={{fontSize:12,opacity:.8,alignSelf:'center'}}>Buka</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ) : null}
 
             {(hasRepairPic || hasRepairPhoto) ? (
               <section className="egzy-detail-card">
