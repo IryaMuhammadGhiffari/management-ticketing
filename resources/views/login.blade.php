@@ -73,7 +73,9 @@
 
         <p class="note">Portal publik input tiket: <a href="https://egzy-care.vercel.app">EGZY Care</a></p>
     </main>
+    <script>window.addEventListener('pageshow',function(e){if(e.persisted)window.location.reload();});</script>
 </body>
 </html>
+
 
 
