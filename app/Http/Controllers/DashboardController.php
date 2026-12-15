@@ -219,7 +219,24 @@ class DashboardController extends Controller
         if ($request->hasFile('foto_bukti_perbaikan')) {
             $file = $request->file('foto_bukti_perbaikan');
             $mime = $file->getMimeType() ?: 'image/jpeg';
-            $ticket->foto_bukti_perbaikan = 'data:'.$mime.';base64,'.base64_encode((string) $file->get());
+            $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+            $key = 'uploads/repairs/' . $ticket->id . '-' . time() . '.' . $ext;
+            $base = rtrim((string) env('EGZY_CARE_URL', 'https://egzy-care.vercel.app'), '/');
+            $token = (string) env('EGZY_INTAKE_TOKEN', '');
+            try {
+                $upload = Http::timeout(30)
+                    ->withHeaders(['X-EGZY-INTAKE-TOKEN' => $token, 'Content-Type' => $mime])
+                    ->withBody((string) $file->get(), $mime)
+                    ->put($base . '/api/uploads/blob?key=' . urlencode($key) . '&ct=' . urlencode($mime));
+                if ($upload->ok()) {
+                    $ticket->foto_bukti_perbaikan = $upload->json('url') ?: ($base . '/api/uploads/blob?key=' . urlencode($key));
+                } else {
+                    // fallback: simpan sebagai data URI agar tidak hilang
+                    $ticket->foto_bukti_perbaikan = 'data:'.$mime.';base64,'.base64_encode((string) $file->get());
+                }
+            } catch (\Throwable $e) {
+                $ticket->foto_bukti_perbaikan = 'data:'.$mime.';base64,'.base64_encode((string) $file->get());
+            }
         }
 
         $ticket->save();
