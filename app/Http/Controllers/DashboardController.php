@@ -230,7 +230,7 @@ class DashboardController extends Controller
                 $base = rtrim((string) env('EGZY_CARE_URL', 'https://egzy-care.vercel.app'), '/');
                 $token = (string) env('EGZY_INTAKE_TOKEN', '');
                 $photoUrl = $ticket->foto_bukti_perbaikan;
-                if ($photoUrl && !str_starts_with($photoUrl, 'http')) {
+                if ($photoUrl && !str_starts_with($photoUrl, 'http') && !str_starts_with($photoUrl, 'data:')) {
                     $photoUrl = rtrim((string) config('app.url', env('APP_URL', '')), '/') . $photoUrl;
                 }
                 Http::timeout(15)->withHeaders(['X-EGZY-INTAKE-TOKEN' => $token])->post($base . '/api/internal/tickets/' . urlencode($ticket->external_id) . '/status', [
