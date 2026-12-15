@@ -74,7 +74,15 @@
         <p class="note">Lupa kata sandi? Hubungi super admin untuk reset.</p>
         <p class="note" style="margin-top:8px;">Portal publik input tiket: <a href="https://egzy-care.vercel.app">EGZY Care</a></p>
     </main>
-    <script>window.addEventListener('pageshow',function(e){if(e.persisted)window.location.reload();});</script>
+    <script>
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) { window.location.reload(); return; }
+        try {
+          var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          if (nav && nav.type === 'back_forward') { window.location.reload(); }
+        } catch (_) {}
+      });
+    </script>
 </body>
 </html>
 

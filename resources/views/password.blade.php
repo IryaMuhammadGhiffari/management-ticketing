@@ -63,6 +63,14 @@
 
         <p class="note"><a href="{{ route('dashboard') }}">← Kembali ke dashboard</a></p>
     </main>
-    <script>window.addEventListener('pageshow',function(e){if(e.persisted)window.location.reload();});</script>
+    <script>
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) { window.location.reload(); return; }
+        try {
+          var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          if (nav && nav.type === 'back_forward') { window.location.reload(); }
+        } catch (_) {}
+      });
+    </script>
 </body>
 </html>
