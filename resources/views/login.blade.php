@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login Admin â€” EGZY Ticketing</title>
+    <title>Login Admin — EGZY Ticketing</title>
     <style>
         :root { --bg:#0a0a0a; --card:#121212; --border:#232323; --text:#f5f5f5; --muted:#9e9e9e; --green:#2ef08a; --green-dark:#0d0d0d; --danger:#ef4444; --soft:#161616; }
         * { box-sizing:border-box; }
@@ -71,11 +71,13 @@
             <button type="submit">Masuk ke Dashboard</button>
         </form>
 
-        <p class="note">Portal publik input tiket: <a href="https://egzy-care.vercel.app">EGZY Care</a></p>
+        <p class="note">Lupa kata sandi? Hubungi super admin untuk reset.</p>
+        <p class="note" style="margin-top:8px;">Portal publik input tiket: <a href="https://egzy-care.vercel.app">EGZY Care</a></p>
     </main>
     <script>window.addEventListener('pageshow',function(e){if(e.persisted)window.location.reload();});</script>
 </body>
 </html>
+
 
 
 

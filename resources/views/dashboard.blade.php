@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0A0A0A">
-    <title>Support Center â€” EGZY</title>
+    <title>Support Center — EGZY</title>
     <script>
         (function () {
             var t = localStorage.getItem('egzy-theme');
@@ -40,6 +40,7 @@
             'currentMonth' => $currentMonth,
             'logoUrl' => $logoUrl,
             'logoutUrl' => route('logout'),
+            'passwordUrl' => route('password.edit'),
             'userName' => auth()->user()?->name,
         ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE); ?>;
     </script>

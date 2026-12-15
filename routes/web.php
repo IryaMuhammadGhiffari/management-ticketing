@@ -9,6 +9,8 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('guest');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/password', [AuthController::class, 'showChangePassword'])->name('password.edit');
+    Route::post('/password', [AuthController::class, 'changePassword'])->name('password.update');
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/export', [DashboardController::class, 'export'])->name('dashboard.export');
     Route::post('/tickets/{ticket}/status', [DashboardController::class, 'updateStatus'])->name('dashboard.tickets.status');

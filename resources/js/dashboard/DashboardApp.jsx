@@ -592,6 +592,11 @@ export default function DashboardApp({ initial }) {
             <IconBtn onClick={toggle} label={theme==='dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}>
               {theme==='dark' ? <Sun size={16} /> : <Moon size={16} />}
             </IconBtn>
+            {data.passwordUrl ? (
+              <a href={data.passwordUrl} className="egzy-iconbtn" title="Ganti password" aria-label="Ganti password" style={{width:'auto',padding:'0 12px',fontSize:13,fontWeight:600,textDecoration:'none'}}>
+                Ganti Password
+              </a>
+            ) : null}
             {data.logoutUrl ? (
               <form method="POST" action={data.logoutUrl} style={{margin:0}}>
                 <input type="hidden" name="_token" value={data.csrf} />
