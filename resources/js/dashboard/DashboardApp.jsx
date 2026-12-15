@@ -409,7 +409,26 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
                 <div className="egzy-detail-row"><span>Pelapor</span><strong>{ticket.reporter || '—'}</strong></div>
                 <div className="egzy-detail-row"><span>Kontak</span><strong>{ticket.contact ? <a href={'tel:'+ticket.contact} className="egzy-link">{ticket.contact}</a> : '—'}</strong></div>
                 <div className="egzy-detail-row"><span>Email</span><strong>{ticket.reporter_email ? <a href={'mailto:'+ticket.reporter_email} className="egzy-link">{ticket.reporter_email}</a> : '—'}</strong></div>
-                {(ticket.lat != null && ticket.lng != null) ? <div className="egzy-detail-row"><span>Titik lokasi</span><strong><a href={'https://www.google.com/maps?q=' + ticket.lat + ',' + ticket.lng} target="_blank" rel="noreferrer" className="egzy-link">{Number(ticket.lat).toFixed(5)}, {Number(ticket.lng).toFixed(5)}</a>{ticket.akurasi_m ? <span style={{opacity:.7}}> (±{Math.round(ticket.akurasi_m)} m)</span> : null}</strong></div> : null}
+                {(ticket.lat != null && ticket.lng != null) ? (
+                  <div className="egzy-detail-row egzy-detail-row--stack">
+                    <span>Titik lokasi</span>
+                    <div style={{width:'100%'}}>
+                      <div style={{borderRadius:12,overflow:'hidden',border:'1px solid var(--border,#2a2a2a)',aspectRatio:'16/10',background:'#111'}}>
+                        <iframe
+                          title="Peta lokasi tiket"
+                          loading="lazy"
+                          referrerPolicy="no-referrer-when-downgrade"
+                          style={{width:'100%',height:'100%',border:0,display:'block'}}
+                          src={'https://www.openstreetmap.org/export/embed.html?bbox=' + (Number(ticket.lng)-0.01) + '%2C' + (Number(ticket.lat)-0.01) + '%2C' + (Number(ticket.lng)+0.01) + '%2C' + (Number(ticket.lat)+0.01) + '&layer=mapnik&marker=' + Number(ticket.lat) + '%2C' + Number(ticket.lng)}
+                        />
+                      </div>
+                      <div style={{marginTop:8,display:'flex',justifyContent:'space-between',gap:8,flexWrap:'wrap',fontSize:12}}>
+                        <a href={'https://www.google.com/maps?q=' + ticket.lat + ',' + ticket.lng} target="_blank" rel="noreferrer" className="egzy-link">Buka di Google Maps</a>
+                        <span style={{opacity:.7}}>{Number(ticket.lat).toFixed(5)}, {Number(ticket.lng).toFixed(5)}{ticket.akurasi_m ? ' (±' + Math.round(ticket.akurasi_m) + ' m)' : ''}</span>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </section>
 
