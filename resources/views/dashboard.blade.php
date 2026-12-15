@@ -44,7 +44,15 @@
             'userName' => auth()->user()?->name,
         ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE); ?>;
     </script>
-    <script>window.addEventListener('pageshow',function(e){if(e.persisted)window.location.reload();});</script>
+    <script>
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) { window.location.reload(); return; }
+        try {
+          var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          if (nav && nav.type === 'back_forward') { window.location.reload(); }
+        } catch (_) {}
+      });
+    </script>
 </body>
 </html>
 

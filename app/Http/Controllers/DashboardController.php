@@ -176,10 +176,14 @@ class DashboardController extends Controller
                 'message' => $data['message'],
                 'user_name' => $request->user()?->name ?? 'Admin EGZY',
             ]);
-            if (!$res->ok()) return response()->json(['ok' => false, 'error' => 'Gagal mengirim komentar.'], 400);
+            if (!$res->ok()) {
+                $detail = $res->json('error');
+                $msg = 'Gagal mengirim komentar.' . ($detail ? ' (' . $detail . ')' : ' [HTTP ' . $res->status() . ']');
+                return response()->json(['ok' => false, 'error' => $msg], 400);
+            }
             return response()->json($res->json());
         } catch (\Throwable $e) {
-            return response()->json(['ok' => false, 'error' => 'Gagal mengirim komentar.'], 500);
+            return response()->json(['ok' => false, 'error' => 'Gagal mengirim komentar. (koneksi)'], 500);
         }
     }
     public function updateStatus(Request $request, Ticket $ticket): RedirectResponse

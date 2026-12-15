@@ -360,8 +360,11 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
         body: JSON.stringify({ message }),
       });
-      const json = await res.json();
-      if (!res.ok || !json.ok) throw new Error(json.error || 'Gagal mengirim komentar.');
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) {
+        if (res.status === 419) throw new Error('Sesi kedaluwarsa. Muat ulang halaman lalu login lagi.');
+        throw new Error(json.error || json.message || 'Gagal mengirim komentar.');
+      }
       if (json.comment) setComments((prev) => [...prev, json.comment]);
       setCommentText('');
     } catch (err) {
