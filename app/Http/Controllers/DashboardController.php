@@ -220,6 +220,22 @@ class DashboardController extends Controller
 
         $ticket->save();
 
+        // Sync status/PIC/bukti ke EGZY Care (jika tiket berasal dari EGZY)
+        if ($ticket->external_id) {
+            try {
+                $base = rtrim((string) env('EGZY_CARE_URL', 'https://egzy-care.vercel.app'), '/');
+                $token = (string) env('EGZY_INTAKE_TOKEN', '');
+                Http::timeout(15)->withHeaders(['X-EGZY-INTAKE-TOKEN' => $token])->post($base . '/api/internal/tickets/' . urlencode($ticket->external_id) . '/status', [
+                    'status' => $newStatus->value,
+                    'repair_pic' => $ticket->pic_perbaikan,
+                    'repair_photo_url' => $ticket->foto_bukti_perbaikan,
+                    'admin_note' => $ticket->catatan,
+                ]);
+            } catch (\Throwable $e) {
+                // jangan gagalkan update admin
+            }
+        }
+
         return redirect()
             ->route('dashboard', array_merge($this->filterQuery($request), ['open' => $ticket->id]))
             ->with('status_saved', 'Tiket '.$ticket->nomor_tiket.' berhasil diperbarui.');
