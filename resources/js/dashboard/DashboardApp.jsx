@@ -442,16 +442,26 @@ function TicketDrawer({ ticket, open, onOpenChange, statusOptions, filters, csrf
                 <p className="egzy-label">Lampiran pengadu (EGZY Care)</p>
                 {commentsLoading ? <p className="egzy-help">Memuat lampiran...</p> : null}
                 {!commentsLoading && attachments.length === 0 ? <p className="egzy-help">Tidak ada lampiran.</p> : null}
-                <div style={{display:'flex',flexDirection:'column',gap:8,marginTop:8}}>
-                  {attachments.map((a) => (
-                    <a key={a.id} href={a.url} target="_blank" rel="noreferrer" style={{display:'flex',justifyContent:'space-between',gap:10,padding:'10px 12px',border:'1px solid var(--border,#2a2a2a)',borderRadius:12,textDecoration:'none',color:'inherit'}}>
-                      <div>
-                        <div style={{fontSize:14,fontWeight:600}}>{a.file_name || 'Lampiran'}</div>
-                        <div style={{fontSize:12,opacity:.7}}>{a.file_type || 'file'}{a.file_size ? ' · ' + (a.file_size/1024).toFixed(1) + ' KB' : ''}</div>
+                <div style={{display:'flex',flexDirection:'column',gap:10,marginTop:8}}>
+                  {attachments.map((a) => {
+                    const isImage = (a.file_type || '').startsWith('image/') || /\.(jpg|jpeg|png|gif|webp)$/i.test(a.file_name || '');
+                    return (
+                      <div key={a.id} style={{border:'1px solid var(--border,#2a2a2a)',borderRadius:12,overflow:'hidden',background:'var(--bg-soft,rgba(255,255,255,0.03))'}}>
+                        {isImage ? (
+                          <a href={a.url} target="_blank" rel="noreferrer" style={{display:'block'}}>
+                            <img src={a.url} alt={a.file_name || 'Lampiran'} loading="lazy" style={{display:'block',width:'100%',maxHeight:320,objectFit:'contain',background:'#111'}} />
+                          </a>
+                        ) : null}
+                        <div style={{display:'flex',justifyContent:'space-between',gap:10,padding:'10px 12px',alignItems:'center'}}>
+                          <div>
+                            <div style={{fontSize:14,fontWeight:600}}>{a.file_name || 'Lampiran'}</div>
+                            <div style={{fontSize:12,opacity:.7}}>{a.file_type || 'file'}{a.file_size ? ' · ' + (a.file_size/1024).toFixed(1) + ' KB' : ''}</div>
+                          </div>
+                          <a href={a.url} target="_blank" rel="noreferrer" className="egzy-link" style={{fontSize:12,flexShrink:0}}>Buka</a>
+                        </div>
                       </div>
-                      <span style={{fontSize:12,opacity:.8,alignSelf:'center'}}>Buka</span>
-                    </a>
-                  ))}
+                    );
+                  })}
                 </div>
               </section>
             ) : null}
