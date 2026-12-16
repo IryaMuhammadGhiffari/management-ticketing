@@ -610,6 +610,18 @@ export default function DashboardApp({ initial }) {
   const [toast, setToast] = useState(data.statusSaved || null);
   useEffect(() => { if (toast) { const t=setTimeout(()=>setToast(null),4500); return ()=>clearTimeout(t); } }, [toast]);
 
+  // Auto-refresh data dashboard (semi-realtime) saat tidak sedang membuka detail tiket.
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      if (open) return;
+      const active = document.activeElement;
+      if (active && ['INPUT','SELECT','TEXTAREA'].includes(active.tagName)) return;
+      window.location.reload();
+    }, 30000);
+    return () => clearInterval(id);
+  }, [open]);
+
   return (
     <>
       <a className="egzy-skip-link" href="#daftar-tiket">Lewati ke daftar tiket</a>
