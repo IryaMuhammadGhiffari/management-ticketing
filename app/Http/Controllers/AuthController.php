@@ -57,8 +57,9 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
+        $request->session()->save();
 
-        return redirect()->intended(route('dashboard'));
+        return redirect()->route('dashboard');
     }
 
     public function logout(Request $request): RedirectResponse
